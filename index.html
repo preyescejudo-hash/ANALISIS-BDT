@@ -1,0 +1,3519 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matriz 3×4 — Análisis Biodescodificatorio y Transgeneracional</title>
+  <style id="standalone-theme-and-utilities">
+    /* ---- Theme tokens (Light default, Dark supported via OS preference or toggle) ---- */
+    :root {
+      --background: #f5f6f8;
+      --content: #ffffff;
+      --card: #ffffff;
+      --sidebar: #f0f2f5;
+      --card-border: #e2e5ea;
+      --border: #d8dde4;
+      --foreground: #1a202c;
+      --muted-foreground: #5a6577;
+      --placeholder: #8a94a6;
+      --primary: #1f6feb;
+      --primary-foreground: #ffffff;
+      --secondary: #e9edf3;
+      --secondary-foreground: #1a202c;
+      --accent: #eef2f7;
+      --link: #1f6feb;
+      --success: #16a34a;
+      --warning: #c27803;
+      --error: #dc2626;
+      --chart-1: #0d9488;
+      --chart-2: #2563eb;
+      --chart-3: #b45309;
+      --chart-4: #7c3aed;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --background: #0f1216;
+        --content: #161b22;
+        --card: #161b22;
+        --sidebar: #11151b;
+        --card-border: #262c36;
+        --border: #2d3541;
+        --foreground: #e6edf3;
+        --muted-foreground: #9aa5b4;
+        --placeholder: #6e7785;
+        --primary: #4b91f1;
+        --primary-foreground: #0c1117;
+        --secondary: #222933;
+        --secondary-foreground: #e6edf3;
+        --accent: #212832;
+        --link: #66a6ff;
+        --success: #3fb950;
+        --warning: #d29922;
+        --error: #f85149;
+        --chart-1: #2dd4bf;
+        --chart-2: #60a5fa;
+        --chart-3: #f59e0b;
+        --chart-4: #a78bfa;
+      }
+    }
+    :root[data-theme="dark"] {
+      --background: #0f1216;
+      --content: #161b22;
+      --card: #161b22;
+      --sidebar: #11151b;
+      --card-border: #262c36;
+      --border: #2d3541;
+      --foreground: #e6edf3;
+      --muted-foreground: #9aa5b4;
+      --placeholder: #6e7785;
+      --primary: #4b91f1;
+      --primary-foreground: #0c1117;
+      --secondary: #222933;
+      --secondary-foreground: #e6edf3;
+      --accent: #212832;
+      --link: #66a6ff;
+      --success: #3fb950;
+      --warning: #d29922;
+      --error: #f85149;
+      --chart-1: #2dd4bf;
+      --chart-2: #60a5fa;
+      --chart-3: #f59e0b;
+      --chart-4: #a78bfa;
+    }
+
+    /* ---- Base Reset ---- */
+    *, *::before, *::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: var(--border); }
+    html { line-height: 1.5; -webkit-text-size-adjust: 100%; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    body { margin: 0; padding: 0; font-size: 14px; line-height: 1.5; background-color: var(--background); color: var(--foreground); }
+    h1, h2, h3, h4, p, ul, ol { margin: 0; padding: 0; }
+    ul, ol { list-style: none; }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+    button { background-color: transparent; background-image: none; padding: 0; }
+    table { border-collapse: collapse; text-indent: 0; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.92em; }
+    strong { font-weight: 600; }
+
+    /* ---- Layout & Display ---- */
+    .block { display: block; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .grid { display: grid; }
+    .hidden { display: none; }
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .fixed { position: fixed; }
+    .sticky { position: sticky; }
+    .inset-0 { inset: 0; }
+    .top-0 { top: 0; }
+    .right-0 { right: 0; }
+    .z-30 { z-index: 30; }
+    .z-40 { z-index: 40; }
+    .z-50 { z-index: 50; }
+    .flex-1 { flex: 1 1 0%; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .justify-end { justify-content: flex-end; }
+    .align-top { vertical-align: top; }
+    .overflow-x-auto { overflow-x: auto; }
+    .overflow-y-auto { overflow-y: auto; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .select-none { user-select: none; }
+    .cursor-pointer { cursor: pointer; }
+
+    /* ---- Grid ---- */
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-3\.5 { gap: 0.875rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-5 { gap: 1.25rem; }
+    .gap-x-3 { column-gap: 0.75rem; }
+    .gap-y-1\.5 { row-gap: 0.375rem; }
+
+    /* ---- Spacing ---- */
+    .m-0 { margin: 0; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .-mx-4 { margin-left: -1rem; margin-right: -1rem; }
+    .my-1 { margin-top: 0.25rem; margin-bottom: 0.25rem; }
+    .-mb-px { margin-bottom: -1px; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-1\.5 { margin-bottom: 0.375rem; }
+    .ml-1 { margin-left: 0.25rem; }
+    .ml-auto { margin-left: auto; }
+    .p-0 { padding: 0; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-5 { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+    .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+    .py-10 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pt-3 { padding-top: 0.75rem; }
+    .pb-0 { padding-bottom: 0; }
+    .pb-1 { padding-bottom: 0.25rem; }
+    .pb-1\.5 { padding-bottom: 0.375rem; }
+    .pb-2 { padding-bottom: 0.5rem; }
+    .pb-3 { padding-bottom: 0.75rem; }
+    .pb-4 { padding-bottom: 1rem; }
+    .pl-1 { padding-left: 0.25rem; }
+    .space-y-0\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.125rem; }
+    .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+    .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+    .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+    .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+    .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+    .space-y-3\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.875rem; }
+    .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+    .space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
+
+    /* ---- Sizing ---- */
+    .w-2 { width: 0.5rem; }
+    .w-2\.5 { width: 0.625rem; }
+    .w-8 { width: 2rem; }
+    .w-14 { width: 3.5rem; }
+    .w-24 { width: 6rem; }
+    .w-52 { width: 13rem; }
+    .w-auto { width: auto; }
+    .w-full { width: 100%; }
+    .h-2 { height: 0.5rem; }
+    .h-2\.5 { height: 0.625rem; }
+    .h-8 { height: 2rem; }
+    .min-h-full { min-height: 100%; }
+    .min-h-\[116px\] { min-height: 116px; }
+    .max-h-\[90vh\] { max-height: 90vh; }
+    .min-w-0 { min-width: 0; }
+    .min-w-\[170px\] { min-width: 170px; }
+    .min-w-\[200px\] { min-width: 200px; }
+    .min-w-\[700px\] { min-width: 700px; }
+    .min-w-\[780px\] { min-width: 780px; }
+    .max-w-md { max-width: 28rem; }
+    .max-w-lg { max-width: 32rem; }
+    .max-w-2xl { max-width: 42rem; }
+    .max-w-7xl { max-width: 80rem; }
+    .max-w-\[200px\] { max-width: 200px; }
+    .max-w-\[240px\] { max-width: 240px; }
+    .max-w-\[250px\] { max-width: 250px; }
+    .max-w-\[290px\] { max-width: 290px; }
+
+    /* ---- Typography ---- */
+    .antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .text-xs { font-size: 0.75rem; line-height: 1.05rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .font-normal { font-weight: 400; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .italic { font-style: italic; }
+    .uppercase { text-transform: uppercase; }
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .leading-tight { line-height: 1.25; }
+    .leading-snug { line-height: 1.375; }
+    .leading-relaxed { line-height: 1.625; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .tracking-wider { letter-spacing: 0.05em; }
+
+    /* ---- Colors & Borders ---- */
+    .bg-\[var\(--background\)\] { background-color: var(--background); }
+    .bg-\[var\(--card\)\] { background-color: var(--card); }
+    .text-\[var\(--foreground\)\] { color: var(--foreground); }
+    .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+    .text-\[var\(--placeholder\)\] { color: var(--placeholder); }
+    .text-\[var\(--primary\)\] { color: var(--primary); }
+    .text-\[var\(--link\)\] { color: var(--link); }
+    .text-\[var\(--error\)\] { color: var(--error); }
+    .accent-\[var\(--primary\)\] { accent-color: var(--primary); }
+    .border { border-width: 1px; border-style: solid; border-color: var(--border); }
+    .border-t { border-top-width: 1px; border-top-style: solid; border-top-color: var(--border); }
+    .border-b { border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: var(--border); }
+    .border-b-2 { border-bottom-width: 2px; border-bottom-style: solid; }
+    .border-dashed { border-style: dashed; }
+    .border-transparent { border-color: transparent; }
+    .border-\[var\(--border\)\] { border-color: var(--border); }
+    .border-\[var\(--primary\)\] { border-color: var(--primary); }
+    .border-collapse { border-collapse: collapse; }
+    .divide-y > :not([hidden]) ~ :not([hidden]) { border-top-width: 1px; border-top-style: solid; border-top-color: var(--border); }
+    .divide-\[var\(--border\)\] > :not([hidden]) ~ :not([hidden]) { border-color: var(--border); }
+    .last\:border-b-0:last-child { border-bottom-width: 0; }
+    .rounded { border-radius: 0.25rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-full { border-radius: 9999px; }
+    .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0,0,0,0.12), 0 4px 6px -4px rgba(0,0,0,0.1); }
+    .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0,0,0,0.28); }
+    .transition-colors { transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease; }
+    .hover\:bg-\[var\(--accent\)\]:hover { background-color: var(--accent); }
+    .hover\:bg-\[var\(--accent\)\]\/40:hover { background-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+    .hover\:underline:hover { text-decoration: underline; }
+
+    /* ---- Responsive breakpoints ---- */
+    @media (min-width: 640px) {
+      .sm\:inline { display: inline; }
+      .sm\:hidden { display: none; }
+      .sm\:mx-0 { margin-left: 0; margin-right: 0; }
+      .sm\:p-4 { padding: 1rem; }
+      .sm\:p-5 { padding: 1.25rem; }
+      .sm\:p-6 { padding: 1.5rem; }
+      .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .sm\:w-28 { width: 7rem; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+      .sm\:text-lg { font-size: 1.125rem; line-height: 1.55rem; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sm\:col-span-2 { grid-column: span 2 / span 2; }
+    }
+    @media (min-width: 768px) {
+      .md\:flex { display: flex; }
+      .md\:grid { display: grid; }
+      .md\:hidden { display: none; }
+      .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+  </style>
+  <style>
+    * { box-sizing: border-box; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .tab-btn {
+      position: relative;
+      transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .tab-btn[aria-selected="true"] {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      font-weight: 600;
+    }
+    .entry-pill {
+      transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.15s ease, border-color 0.15s ease;
+      cursor: pointer;
+    }
+    .entry-pill:hover {
+      transform: translateY(-1px);
+    }
+    .entry-pill.is-dimmed {
+      opacity: 0.35;
+    }
+    .entry-pill.is-selected {
+      box-shadow: 0 0 0 2px var(--primary);
+      opacity: 1;
+    }
+    .entry-pill.is-resonant {
+      box-shadow: 0 0 0 1.5px var(--warning);
+      opacity: 1;
+    }
+    .field-input {
+      width: 100%;
+      background-color: var(--background);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 0.5rem 0.65rem;
+      font-size: 0.875rem;
+      line-height: 1.35;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .field-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 22%, transparent);
+    }
+    .field-input::placeholder {
+      color: var(--placeholder);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.375rem;
+      border-radius: 0.5rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      padding: 0.45rem 0.8rem;
+      border: 1px solid var(--border);
+      background-color: var(--card);
+      color: var(--foreground);
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover {
+      background-color: var(--accent);
+      border-color: var(--primary);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      opacity: 0.92;
+      background-color: var(--primary);
+    }
+    .btn-ghost {
+      background-color: transparent;
+      border-color: transparent;
+    }
+    .btn-ghost:hover {
+      background-color: var(--accent);
+      border-color: transparent;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.25rem 0.55rem;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      background-color: var(--background);
+      color: var(--muted-foreground);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .chip[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.75rem;
+      line-height: 1.2;
+      font-weight: 500;
+      padding: 0.15rem 0.5rem;
+      border-radius: 9999px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .modal-backdrop {
+      background: color-mix(in srgb, #000000 55%, transparent);
+    }
+    .fade-in {
+      animation: fadeIn 0.18s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      background-color: var(--foreground);
+      color: var(--background);
+      padding: 0.55rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      box-shadow: 0 8px 24px color-mix(in srgb, #000000 28%, transparent);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(-4px);
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        font-size: 11px !important;
+      }
+      .no-print { display: none !important; }
+      .print-only { display: block !important; }
+      .print-break-avoid { break-inside: avoid; page-break-inside: avoid; }
+      .print-surface {
+        background: #ffffff !important;
+        color: #111827 !important;
+        border-color: #d1d5db !important;
+        box-shadow: none !important;
+      }
+      .print-muted { color: #4b5563 !important; }
+      .field-input {
+        border: 1px solid #d1d5db !important;
+        background: #ffffff !important;
+        color: #111827 !important;
+        padding: 0.35rem 0.45rem !important;
+      }
+      #tab-panel-ficha { display: block !important; }
+      #tab-panel-caso, #tab-panel-clan, #tab-panel-matriz, #tab-panel-diccionario { display: none !important; }
+      #print-matrix-clone { display: block !important; }
+      @page { margin: 12mm; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 min-h-full">
+
+  <!-- Top Header -->
+  <header class="no-print sticky top-0 z-30 bg-[var(--card)] border-b border-[var(--border)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-3 pb-0">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-3">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style="background: color-mix(in srgb, var(--primary) 16%, transparent); color: var(--primary);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                <line x1="9" y1="3" x2="9" y2="21"></line>
+                <line x1="15" y1="3" x2="15" y2="21"></line>
+                <line x1="3" y1="7.5" x2="21" y2="7.5"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="16.5" x2="21" y2="16.5"></line>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <h1 class="text-base sm:text-lg font-semibold leading-tight tracking-tight truncate">
+                Matriz 3×4 · Análisis Biodescodificatorio
+              </h1>
+              <p class="text-xs text-[var(--muted-foreground)] truncate">
+                Pre-consulta local · Sin servidores · <span id="save-status" class="tabular-nums">Listo</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-open-import" class="btn" type="button" title="Importar fila desde Google Forms o descargar plantilla CSV">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span class="hidden sm:inline">Importar CSV</span>
+          </button>
+          <button id="btn-export-json" class="btn" type="button" title="Descargar respaldo del caso en JSON">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span class="hidden sm:inline">Respaldar</span>
+          </button>
+          <button id="btn-toggle-theme" class="btn" type="button" title="Cambiar entre modo claro y oscuro" aria-label="Cambiar tema">
+            <span id="theme-icon" aria-hidden="true">◐</span>
+            <span class="hidden sm:inline" id="theme-label">Tema</span>
+          </button>
+          <button id="btn-load-json" class="btn" type="button" title="Abrir un respaldo JSON guardado previamente">
+            <span class="hidden sm:inline">Abrir</span>
+            <span class="sm:hidden">JSON</span>
+          </button>
+          <input id="file-load-json" type="file" accept=".json,application/json" class="hidden" />
+          <div class="relative">
+            <button id="btn-more-menu" class="btn btn-ghost" type="button" aria-label="Más acciones" title="Más acciones">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+            </button>
+            <div id="more-menu" class="hidden absolute right-0 mt-1 w-52 rounded-lg border border-[var(--border)] bg-[var(--card)] shadow-lg py-1 z-40">
+              <button id="btn-load-demo" type="button" class="w-full text-left px-3 py-2 text-xs hover:bg-[var(--accent)] text-[var(--foreground)]">Cargar Caso ficticio #01 ("M.")</button>
+              <button id="btn-download-csv-tpl" type="button" class="w-full text-left px-3 py-2 text-xs hover:bg-[var(--accent)] text-[var(--foreground)]">Descargar plantilla CSV</button>
+              <div class="my-1 border-t border-[var(--border)]"></div>
+              <button id="btn-new-case" type="button" class="w-full text-left px-3 py-2 text-xs hover:bg-[var(--accent)] text-[var(--error)]">Nuevo caso en blanco</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Case Summary Strip & Tabs -->
+      <div class="flex items-center justify-between gap-4 border-t border-[var(--border)]">
+        <nav class="flex items-center gap-1 overflow-x-auto whitespace-nowrap -mb-px" role="tablist" aria-label="Secciones del análisis">
+          <button class="tab-btn px-3 py-2.5 text-xs sm:text-sm border-b-2 border-transparent text-[var(--muted-foreground)]" role="tab" data-tab="caso" aria-selected="false">
+            1. Caso y Hamer
+          </button>
+          <button class="tab-btn px-3 py-2.5 text-xs sm:text-sm border-b-2 border-transparent text-[var(--muted-foreground)]" role="tab" data-tab="clan" aria-selected="false">
+            2. Clan y Fechas <span id="badge-clan-count" class="ml-1 text-xs tabular-nums text-[var(--muted-foreground)]"></span>
+          </button>
+          <button class="tab-btn px-3 py-2.5 text-xs sm:text-sm border-b-2 border-transparent text-[var(--muted-foreground)]" role="tab" data-tab="matriz" aria-selected="true">
+            3. Tabla 3×4 <span id="badge-res-count" class="ml-1 text-xs tabular-nums text-[var(--muted-foreground)]"></span>
+          </button>
+          <button class="tab-btn px-3 py-2.5 text-xs sm:text-sm border-b-2 border-transparent text-[var(--muted-foreground)]" role="tab" data-tab="ficha" aria-selected="false">
+            4. Ficha Pre-consulta
+          </button>
+          <button class="tab-btn px-3 py-2.5 text-xs sm:text-sm border-b-2 border-transparent text-[var(--muted-foreground)]" role="tab" data-tab="diccionario" aria-selected="false">
+            5. Diccionario NMG
+          </button>
+        </nav>
+
+        <div id="header-case-chip" class="hidden md:flex items-center gap-2 text-xs text-[var(--muted-foreground)] shrink-0 py-1.5">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-5">
+
+    <!-- Subtle Privacy Banner -->
+    <div id="privacy-note" class="no-print flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs text-[var(--muted-foreground)]">
+      <span>
+        <strong class="text-[var(--foreground)] font-medium">Privacidad local:</strong>
+        todos los datos se procesan y guardan únicamente en este navegador. Usa <strong class="text-[var(--foreground)] font-medium">alias o iniciales</strong> en lugar de nombres completos y mantén siempre el acompañamiento médico/fisioterapéutico paralelo.
+      </span>
+      <button id="btn-dismiss-privacy" type="button" class="text-xs text-[var(--link)] hover:underline cursor-pointer">Ocultar</button>
+    </div>
+
+    <!-- ==================== TAB 1: CASO Y HAMER ==================== -->
+    <section id="tab-panel-caso" class="hidden fade-in space-y-5" role="tabpanel">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+
+        <!-- Datos Base del Consultante -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
+            <div>
+              <h2 class="text-sm font-semibold">Datos base del consultante</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Identificador anonimizado, nacimiento y concepción estimada</p>
+            </div>
+            <span id="computed-age-badge" class="tag tabular-nums" style="background: color-mix(in srgb, var(--primary) 14%, transparent); color: var(--primary);"></span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="c-alias" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">Alias / Iniciales</label>
+              <input id="c-alias" type="text" class="field-input" placeholder='Ej. "M." o Caso 01' />
+            </div>
+            <div>
+              <label for="c-sex" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">Sexo</label>
+              <select id="c-sex" class="field-input">
+                <option value="mujer">Mujer</option>
+                <option value="hombre">Hombre</option>
+              </select>
+            </div>
+            <div>
+              <label for="c-dob" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">Fecha de nacimiento</label>
+              <input id="c-dob" type="date" class="field-input tabular-nums" />
+            </div>
+            <div>
+              <label for="c-consult-date" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">Fecha de consulta / referencia</label>
+              <input id="c-consult-date" type="date" class="field-input tabular-nums" />
+            </div>
+            <div>
+              <label for="c-laterality" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">Lateralidad biológica</label>
+              <select id="c-laterality" class="field-input">
+                <option value="diestra">Diestro / Diestra</option>
+                <option value="zurda">Zurdo / Zurda</option>
+                <option value="ambigua">Por confirmar / Mixta</option>
+              </select>
+            </div>
+            <div>
+              <label for="c-conception" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">Concepción estimada (auto −9 m)</label>
+              <input id="c-conception" type="date" class="field-input tabular-nums" />
+            </div>
+          </div>
+
+          <div>
+            <label for="c-proyecto-sentido" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">Proyecto Sentido / contexto de gestación (opcional)</label>
+            <textarea id="c-proyecto-sentido" rows="2" class="field-input" placeholder="Ej. Duelos, quiebras, separaciones, expectativas de los padres o contexto entre −9 meses y los 3 años..."></textarea>
+          </div>
+        </div>
+
+        <!-- Base Clínica / Médica Objetiva -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
+            <div>
+              <h2 class="text-sm font-semibold">Base clínica y médica (datos objetivos)</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Separado de las capas interpretativas para mayor rigor</p>
+            </div>
+            <span class="tag" style="background: color-mix(in srgb, var(--chart-2) 15%, transparent); color: var(--chart-2);">Objetivo</span>
+          </div>
+
+          <div class="space-y-3.5">
+            <div>
+              <label for="c-symptom" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">Motivo de consulta / síntoma principal</label>
+              <input id="c-symptom" type="text" class="field-input" placeholder="Ej. Tendinitis crónica en hombro derecho" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label for="c-diagnosis" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">Diagnóstico médico / tejido</label>
+                <input id="c-diagnosis" type="text" class="field-input" placeholder="Ej. Tendinopatía manguito rotador" />
+              </div>
+              <div>
+                <label for="c-symptom-date" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">Inicio del síntoma (fecha o mes)</label>
+                <input id="c-symptom-date" type="text" class="field-input tabular-nums" placeholder="YYYY-MM-DD o YYYY-MM" />
+              </div>
+            </div>
+            <div id="symptom-dict-suggestions" class="hidden rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-xs space-y-1.5"></div>
+            <div>
+              <label for="c-medical-care" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">Seguimiento / tratamiento médico actual</label>
+              <input id="c-medical-care" type="text" class="field-input" placeholder="Ej. Fisioterapia semanal, control traumatológico" />
+            </div>
+            <div>
+              <label for="c-recent-context" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">Contexto vital reciente y detonantes (últimos 12 meses)</label>
+              <textarea id="c-recent-context" rows="3" class="field-input" placeholder="Ej. Qué cambió poco antes del inicio, cuándo empeora o mejora el dolor (actividad vs descanso)..."></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Capas NMG / Hamer -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
+          <div>
+            <h2 class="text-sm font-semibold">Capas de análisis biodescodificatorio (marco general de Hamer / NMG)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Selecciona la capa embrionaria, lado y fase para ver tejidos, síntomas CA/PCL y conflictos base</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" class="btn text-xs" data-goto="diccionario">Abrir diccionario NMG →</button>
+            <span class="tag" style="background: color-mix(in srgb, var(--chart-3) 15%, transparent); color: var(--chart-3);">Marco interpretativo</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label for="h-layer" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">Capa embrionaria</label>
+            <select id="h-layer" class="field-input">
+              <option value="">— Seleccionar —</option>
+              <option value="endodermo">Endodermo (Tronco cerebral)</option>
+              <option value="mesodermo_antiguo">Mesodermo antiguo (Cerebelo)</option>
+              <option value="mesodermo_nuevo">Mesodermo nuevo (Sustancia blanca)</option>
+              <option value="ectodermo">Ectodermo (Corteza cerebral)</option>
+            </select>
+          </div>
+          <div>
+            <label for="h-side" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">Lado / lateralidad del síntoma</label>
+            <select id="h-side" class="field-input">
+              <option value="derecho">Lado derecho</option>
+              <option value="izquierdo">Lado izquierdo</option>
+              <option value="bilateral">Bilateral</option>
+              <option value="central">Central / no aplica lateralidad</option>
+            </select>
+          </div>
+          <div>
+            <label for="h-phase" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">Fase estimada</label>
+            <select id="h-phase" class="field-input">
+              <option value="ca">Fase Activa (CA · simpaticotonía)</option>
+              <option value="pcl_a">Reparación PCL-A (edema/inflamación)</option>
+              <option value="epicrisis">Epicrisis (pico agudo)</option>
+              <option value="pcl_b">Reparación PCL-B (cicatrización)</option>
+              <option value="recaida">Crónica / Recaídas en rail (CA ↔ PCL)</option>
+              <option value="por_definir">Por confirmar en sesión</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Auto Hamer Guidance Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <div id="hamer-layer-guide" class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3.5 text-xs space-y-1.5">
+            <!-- Dynamic -->
+          </div>
+          <div id="hamer-laterality-guide" class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3.5 text-xs space-y-1.5">
+            <!-- Dynamic -->
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <div>
+            <label for="h-region" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">Región anatómica y significado simbólico</label>
+            <input id="h-region" type="text" class="field-input" placeholder="Ej. Hombro / manguito rotador: sostener, cargar, proteger, alcanzar" />
+            <div class="flex flex-wrap gap-1.5 mt-2" id="region-presets"></div>
+          </div>
+          <div>
+            <label for="h-conflicts" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">Conflictos posibles y rails / detonantes</label>
+            <textarea id="h-conflicts" rows="3" class="field-input" placeholder="Ej. Desvalorización ejecutiva ('no puedo fallar / soltar el control')..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-end">
+        <button type="button" class="btn btn-primary" data-goto="clan">
+          Continuar a Clan y Fechas →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: CLAN Y FECHAS ==================== -->
+    <section id="tab-panel-clan" class="hidden fade-in space-y-5" role="tabpanel">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-sm font-semibold">Integrantes del clan y eventos clave</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Base del formulario inicial (padres, hermanos, pareja, abortos y defunciones) + expansión en sesión.
+              Las fechas pueden ser completas (<code class="tabular-nums">AAAA-MM-DD</code>), mes/año (<code class="tabular-nums">AAAA-MM</code>) o solo año.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-add-aborto" type="button" class="btn">+ Aborto / No nacido</button>
+            <button id="btn-add-member" type="button" class="btn btn-primary">+ Agregar familiar / evento</button>
+          </div>
+        </div>
+
+        <!-- Quick Category Filter -->
+        <div class="flex flex-wrap items-center gap-1.5 pt-1">
+          <button type="button" class="chip" data-clan-filter="all" aria-pressed="true">Todos</button>
+          <button type="button" class="chip" data-clan-filter="nucleo" aria-pressed="false">Núcleo (Padres/Hnos/Pareja)</button>
+          <button type="button" class="chip" data-clan-filter="ancestro" aria-pressed="false">Ancestros / Clan</button>
+          <button type="button" class="chip" data-clan-filter="aborto" aria-pressed="false">Abortos / No nacidos</button>
+          <button type="button" class="chip" data-clan-filter="evento" aria-pressed="false">Eventos clave</button>
+        </div>
+
+        <!-- Members Table -->
+        <div class="overflow-x-auto -mx-4 sm:mx-0">
+          <table class="w-full text-left border-collapse text-xs min-w-[780px]">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2.5 px-3 font-medium">Parentesco / Alias</th>
+                <th class="py-2.5 px-2 font-medium">Categoría</th>
+                <th class="py-2.5 px-2 font-medium">Nacimiento</th>
+                <th class="py-2.5 px-2 font-medium">Defunción</th>
+                <th class="py-2.5 px-2 font-medium">Evento clave (fecha / edad)</th>
+                <th class="py-2.5 px-2 font-medium">Notas / Profesión / Lado</th>
+                <th class="py-2.5 px-3 font-medium text-right">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="clan-tbody" class="divide-y divide-[var(--border)]">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+
+        <div id="clan-empty" class="hidden py-10 text-center text-xs text-[var(--muted-foreground)] border border-dashed border-[var(--border)] rounded-lg">
+          Aún no hay familiares registrados. Usa <strong>"+ Agregar familiar / evento"</strong> o importa una fila de Google Forms.
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <button type="button" class="btn" data-goto="caso">← Caso y Hamer</button>
+        <button type="button" class="btn btn-primary" data-goto="matriz">Ver Tabla 3×4 y Cruces →</button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: TABLA 3x4 Y RESONANCIAS ==================== -->
+    <section id="tab-panel-matriz" class="fade-in space-y-5" role="tabpanel">
+
+      <!-- Compact Control Toolbar -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-3">
+            <label class="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
+              Tolerancia:
+              <input id="ctrl-tolerance" type="range" min="0" max="15" value="10" class="w-24 sm:w-28 accent-[var(--primary)]" />
+              <span id="readout-tolerance" class="font-semibold text-[var(--foreground)] tabular-nums w-14">±10 días</span>
+            </label>
+            <label class="flex items-center gap-1.5 text-xs text-[var(--muted-foreground)] cursor-pointer select-none">
+              <input id="ctrl-only-consultante" type="checkbox" class="accent-[var(--primary)] rounded" />
+              Solo cruces con consultante
+            </label>
+            <label class="flex items-center gap-1.5 text-xs text-[var(--muted-foreground)] cursor-pointer select-none" title="Comparar días en ciclo de 30 (ej. día 29 y día 2 = 3 días de diferencia)">
+              <input id="ctrl-cyclic" type="checkbox" class="accent-[var(--primary)] rounded" />
+              Ciclo fin de mes
+            </label>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" class="chip" data-kind-filter="all" aria-pressed="true">Todo</button>
+            <button type="button" class="chip" data-kind-filter="nacimiento" aria-pressed="false">Nac.</button>
+            <button type="button" class="chip" data-kind-filter="defuncion" aria-pressed="false">Def.</button>
+            <button type="button" class="chip" data-kind-filter="concepcion" aria-pressed="false">Concep.</button>
+            <button type="button" class="chip" data-kind-filter="evento" aria-pressed="false">Eventos</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Strip + Noise Control -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3" id="matrix-kpis">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Noise Filter Alert (Conditional) -->
+      <div id="noise-alert" class="hidden rounded-xl border p-3.5 text-xs flex items-start gap-2.5">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Legend & Selection Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background: var(--primary);"></span>Consultante</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background: var(--chart-2);"></span>Nacimiento</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background: var(--error);"></span>Defunción</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background: var(--chart-4);"></span>Concepción</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background: var(--chart-3);"></span>Aborto / No nac.</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background: var(--warning);"></span>Evento / Síntoma</span>
+        </div>
+        <div id="selection-hint" class="flex items-center gap-2">
+          <span>Haz clic en cualquier ficha de la tabla para resaltar sus resonancias.</span>
+        </div>
+      </div>
+
+      <!-- THE 3x4 RESONANCE MATRIX -->
+      <div id="matrix-grid-wrapper" class="space-y-3">
+        <!-- Column Headers (Desktop) -->
+        <div class="hidden md:grid grid-cols-3 gap-3 text-xs font-semibold text-[var(--muted-foreground)]">
+          <div class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] flex items-center justify-between">
+            <span>Columna 1 · Meses 1-4-7-10</span>
+            <span id="col-stat-1" class="tabular-nums font-normal"></span>
+          </div>
+          <div class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] flex items-center justify-between">
+            <span>Columna 2 · Meses 2-5-8-11</span>
+            <span id="col-stat-2" class="tabular-nums font-normal"></span>
+          </div>
+          <div class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] flex items-center justify-between">
+            <span>Columna 3 · Meses 3-6-9-12</span>
+            <span id="col-stat-3" class="tabular-nums font-normal"></span>
+          </div>
+        </div>
+
+        <!-- 4 rows × 3 cols grid -->
+        <div id="matrix-3x4" class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Selected Entry Detail Drawer (Inline) -->
+      <div id="selected-detail" class="hidden bg-[var(--card)] border border-[var(--primary)] rounded-xl p-4 space-y-2.5">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Automatic Resonances & Crossings Table -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
+          <div>
+            <h2 class="text-sm font-semibold">Matriz automática de cruces y edades espejo</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Prioriza cercanía exacta (0–4 días), edades espejo y convergencia temática para reducir falsos positivos
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" class="chip" data-prio-filter="all" aria-pressed="true">Todas</button>
+            <button type="button" class="chip" data-prio-filter="alta" aria-pressed="false">Prioridad Alta</button>
+            <button type="button" class="chip" data-prio-filter="media" aria-pressed="false">Media</button>
+          </div>
+        </div>
+
+        <!-- Age Mirrors Sub-block -->
+        <div id="age-mirrors-block" class="hidden rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 text-xs space-y-1.5">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="overflow-x-auto -mx-4 sm:mx-0">
+          <table class="w-full text-left border-collapse text-xs min-w-[700px]">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 px-3 font-medium">Prioridad</th>
+                <th class="py-2 px-2 font-medium">Vínculo / Par</th>
+                <th class="py-2 px-2 font-medium">Columna</th>
+                <th class="py-2 px-2 font-medium">Δ días</th>
+                <th class="py-2 px-2 font-medium">Lectura técnica</th>
+                <th class="py-2 px-3 font-medium">Observación</th>
+              </tr>
+            </thead>
+            <tbody id="crossings-tbody" class="divide-y divide-[var(--border)]">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+        <div id="crossings-empty" class="hidden py-8 text-center text-xs text-[var(--muted-foreground)]">
+          No hay cruces con los filtros actuales. Prueba ampliar la tolerancia de días o cambiar el filtro.
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <button type="button" class="btn" data-goto="clan">← Clan y Fechas</button>
+        <button type="button" class="btn btn-primary" data-goto="ficha">Generar Ficha Pre-consulta →</button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: FICHA PRE-CONSULTA ==================== -->
+    <section id="tab-panel-ficha" class="hidden fade-in space-y-5" role="tabpanel">
+      <!-- Action Bar -->
+      <div class="no-print bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-sm font-semibold">Ficha técnica de pre-consulta</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Lista para llegar a sesión o guardar en PDF con la tabla 3×4 integrada</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-autogen-ficha" type="button" class="btn">Autocompletar borrador</button>
+          <button id="btn-copy-ficha" type="button" class="btn">Copiar texto</button>
+          <button id="btn-print-ficha" type="button" class="btn btn-primary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            Imprimir / PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Printable Sheet -->
+      <div class="print-surface bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 sm:p-6 space-y-5">
+        <!-- Sheet Header -->
+        <div class="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-[var(--border)]">
+          <div>
+            <p class="text-xs uppercase tracking-wider text-[var(--muted-foreground)] print-muted font-medium">Ficha técnica de pre-consulta</p>
+            <h3 id="ficha-title" class="text-xl font-semibold mt-0.5">—</h3>
+            <p id="ficha-subtitle" class="text-xs text-[var(--muted-foreground)] print-muted mt-1 tabular-nums">—</p>
+          </div>
+          <div id="ficha-badges" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Objective & Hamer Summary Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 print-break-avoid">
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] print-surface p-3.5 space-y-1.5 text-xs">
+            <div class="font-semibold text-[var(--foreground)]">1. Base clínica y contextual (objetiva)</div>
+            <div id="ficha-clinical" class="space-y-1 text-[var(--muted-foreground)] print-muted"></div>
+          </div>
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] print-surface p-3.5 space-y-1.5 text-xs">
+            <div class="font-semibold text-[var(--foreground)]">2. Lectura biológica (marco NMG / Hamer)</div>
+            <div id="ficha-hamer" class="space-y-1 text-[var(--muted-foreground)] print-muted"></div>
+          </div>
+        </div>
+
+        <!-- Compact 3x4 Matrix Summary for Print -->
+        <div id="print-matrix-clone" class="space-y-2 print-break-avoid">
+          <div class="flex items-center justify-between">
+            <div class="text-xs font-semibold">3. Tabla de resonancias 3×4 y cruces prioritarios</div>
+            <span id="ficha-tol-note" class="text-xs text-[var(--muted-foreground)] print-muted tabular-nums"></span>
+          </div>
+          <div id="ficha-matrix-mini" class="grid grid-cols-1 md:grid-cols-3 gap-2"></div>
+          <div id="ficha-top-crossings" class="mt-2 space-y-1 text-xs"></div>
+        </div>
+
+        <!-- Synthesis Editable Fields -->
+        <div class="space-y-4 pt-2 border-t border-[var(--border)]">
+          <div class="print-break-avoid">
+            <label for="f-prehyp" class="block text-xs font-semibold mb-1.5">4. Prehipótesis principal (mayor convergencia)</label>
+            <textarea id="f-prehyp" rows="3" class="field-input" placeholder="Pulsa 'Autocompletar borrador' o redacta tu prehipótesis inicial integrando tejido, fase, lateralidad y resonancias..."></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 print-break-avoid">
+            <div>
+              <label for="f-alt" class="block text-xs font-semibold mb-1.5">Hipótesis alternativas (control de sesgo)</label>
+              <textarea id="f-alt" rows="3" class="field-input" placeholder="¿Qué otra lectura podría explicar el síntoma (factor actual, eje pareja, duelo previo)?"></textarea>
+            </div>
+            <div>
+              <label for="f-questions" class="block text-xs font-semibold mb-1.5">Preguntas de validación en sesión</label>
+              <textarea id="f-questions" rows="3" class="field-input" placeholder="Preguntas directas para confirmar o descartar cada hipótesis..."></textarea>
+            </div>
+          </div>
+
+          <div class="print-break-avoid">
+            <label for="f-objective" class="block text-xs font-semibold mb-1.5">5. Objetivo de intervención</label>
+            <textarea id="f-objective" rows="2" class="field-input" placeholder="Cambio emocional/simbólico y conductual concreto que buscas facilitar..."></textarea>
+          </div>
+
+          <!-- Tools Selection -->
+          <div class="space-y-3 print-break-avoid">
+            <div class="text-xs font-semibold">6. Secuencia de herramientas seleccionadas</div>
+            <div id="tools-container" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <p class="text-xs text-[var(--muted-foreground)] print-muted pt-3 border-t border-[var(--border)]">
+            Nota técnica: Esta ficha organiza información declarada por el consultante e hipótesis simbólicas/transgeneracionales como apoyo de sesión. No constituye diagnóstico ni tratamiento médico.
+          </p>
+        </div>
+      </div>
+
+      <div class="no-print flex flex-wrap items-center justify-between gap-2">
+        <button type="button" class="btn" data-goto="matriz">← Tabla 3×4</button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DICCIONARIO NMG ==================== -->
+    <section id="tab-panel-diccionario" class="hidden fade-in space-y-5" role="tabpanel">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-sm font-semibold">Diccionario base · 4 capas embrionarias (marco general de Hamer / NMG)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Referencia rápida de tejidos/órganos, conflictos generales y comportamiento en Fase Activa (CA) vs. Reparación (PCL)</p>
+          </div>
+          <span class="tag" style="background: color-mix(in srgb, var(--chart-3) 14%, transparent); color: var(--chart-3);">Referencia de consulta</span>
+        </div>
+        <div id="dict-layers-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
+          <div>
+            <h2 class="text-sm font-semibold">Significado simbólico de regiones anatómicas y órganos</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Busca por órgano, región o síntoma y pulsa <strong>Aplicar al caso</strong> para llevar capa, región y conflicto a la pestaña 1</p>
+          </div>
+          <span id="dict-count-label" class="text-xs text-[var(--muted-foreground)] tabular-nums"></span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <input id="dict-search" type="search" class="field-input flex-1 min-w-[200px] max-w-md" placeholder="Buscar región, órgano o síntoma (ej. hombro, estómago, piel, tiroides)..." />
+          <select id="dict-system-filter" class="field-input w-auto min-w-[170px]">
+            <option value="all">Todos los sistemas</option>
+          </select>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" class="chip" data-dict-layer="all" aria-pressed="true">Todas</button>
+            <button type="button" class="chip" data-dict-layer="endodermo" aria-pressed="false">Endodermo</button>
+            <button type="button" class="chip" data-dict-layer="mesodermo_antiguo" aria-pressed="false">Mesod. antiguo</button>
+            <button type="button" class="chip" data-dict-layer="mesodermo_nuevo" aria-pressed="false">Mesod. nuevo</button>
+            <button type="button" class="chip" data-dict-layer="ectodermo" aria-pressed="false">Ectodermo</button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto -mx-4 sm:mx-0">
+          <table class="w-full text-left border-collapse text-xs min-w-[780px]">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2.5 px-3 font-medium">Región / Órgano</th>
+                <th class="py-2.5 px-2 font-medium">Capa y tejido</th>
+                <th class="py-2.5 px-2 font-medium">Significado simbólico y conflictos</th>
+                <th class="py-2.5 px-2 font-medium">Fase Activa (CA) / Reparación (PCL)</th>
+                <th class="py-2.5 px-3 font-medium text-right">Acción</th>
+              </tr>
+            </thead>
+            <tbody id="dict-tbody" class="divide-y divide-[var(--border)]">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+        <div id="dict-empty" class="hidden py-8 text-center text-xs text-[var(--muted-foreground)]">
+          No se encontraron regiones con ese filtro. Prueba otra palabra clave o selecciona "Todas".
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)] pt-2 border-t border-[var(--border)]">
+          Nota: varios órganos tienen tejidos de distintas capas embrionarias (p. ej. estómago, mama, riñón, ovarios/testículos). Verifica siempre el diagnóstico médico exacto del tejido antes de fijar la capa.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <button type="button" class="btn" data-goto="caso">← Caso y Hamer</button>
+        <button type="button" class="btn btn-primary" data-goto="matriz">Ver Tabla 3×4 →</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODAL: ADD/EDIT CLAN MEMBER ==================== -->
+  <div id="modal-member" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-member-title">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-5 space-y-4">
+      <div class="flex items-center justify-between pb-2 border-b border-[var(--border)]">
+        <h3 id="modal-member-title" class="text-sm font-semibold">Agregar familiar o evento</h3>
+        <button id="btn-close-member" type="button" class="btn btn-ghost px-2 py-1" aria-label="Cerrar">✕</button>
+      </div>
+
+      <form id="form-member" class="space-y-3.5">
+        <input type="hidden" id="m-id" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="m-label" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">Parentesco / Alias *</label>
+            <input id="m-label" type="text" required class="field-input" placeholder="Ej. Abuelo materno (A.M.)" />
+          </div>
+          <div>
+            <label for="m-category" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">Categoría</label>
+            <select id="m-category" class="field-input">
+              <option value="nucleo">Núcleo (Padres/Hnos/Pareja)</option>
+              <option value="ancestro">Ancestro / Clan extendido</option>
+              <option value="aborto">Aborto / Hijo no nacido</option>
+              <option value="evento">Evento clave / Proyecto Sentido</option>
+            </select>
+          </div>
+          <div>
+            <label for="m-birth" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">Fecha de nacimiento</label>
+            <input id="m-birth" type="text" class="field-input tabular-nums" placeholder="AAAA-MM-DD o AAAA-MM" />
+          </div>
+          <div>
+            <label for="m-death" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">Fecha de defunción / pérdida</label>
+            <input id="m-death" type="text" class="field-input tabular-nums" placeholder="AAAA-MM-DD o AAAA-MM" />
+          </div>
+        </div>
+
+        <div class="pt-1 border-t border-[var(--border)] space-y-3">
+          <div class="text-xs font-medium text-[var(--muted-foreground)]">Evento clave asociado (opcional — para edades espejo y fechas)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="sm:col-span-2">
+              <label for="m-event-desc" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">Descripción del evento</label>
+              <input id="m-event-desc" type="text" class="field-input" placeholder="Ej. Accidente brazo derecho" />
+            </div>
+            <div>
+              <label for="m-event-age" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">Edad al evento</label>
+              <input id="m-event-age" type="number" min="0" max="120" class="field-input tabular-nums" placeholder="38" />
+            </div>
+          </div>
+          <div>
+            <label for="m-event-date" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">Fecha del evento (opcional: AAAA-MM-DD, AAAA-MM o AAAA)</label>
+            <input id="m-event-date" type="text" class="field-input tabular-nums" placeholder="Ej. 1968 o 1987-07" />
+          </div>
+        </div>
+
+        <div>
+          <label for="m-notes" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">Notas (profesión, nombre repetido, relación, lateralidad)</label>
+          <textarea id="m-notes" rows="2" class="field-input" placeholder="Ej. Carpintero; perdió movilidad parcial del brazo derecho"></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-[var(--border)]">
+          <button id="btn-cancel-member" type="button" class="btn">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar en el clan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: IMPORT CSV (GOOGLE FORMS) ==================== -->
+  <div id="modal-import" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-import-title">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-5 space-y-4">
+      <div class="flex items-center justify-between pb-2 border-b border-[var(--border)]">
+        <div>
+          <h3 id="modal-import-title" class="text-sm font-semibold">Importar respuesta desde Google Forms (CSV)</h3>
+          <p class="text-xs text-[var(--muted-foreground)]">Pega el encabezado y una fila de tu Google Sheets vinculada al formulario, o carga un archivo .csv</p>
+        </div>
+        <button id="btn-close-import" type="button" class="btn btn-ghost px-2 py-1" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 text-xs space-y-2">
+        <div class="font-medium text-[var(--foreground)]">Columnas reconocidas automáticamente (plantilla sugerida):</div>
+        <p class="text-[var(--muted-foreground)] leading-relaxed font-mono">
+          alias, sexo, fecha_nacimiento, lateralidad, sintoma, diagnostico, inicio_sintoma, tratamiento_medico, contexto_reciente, proyecto_sentido, padre_nac, padre_def, padre_notas, madre_nac, madre_def, madre_notas, pareja_nac, pareja_notas, hermanos, abortos, otros_fallecidos
+        </p>
+        <p class="text-[var(--muted-foreground)]">
+          En <code class="font-mono">hermanos</code>, <code class="font-mono">abortos</code> y <code class="font-mono">otros_fallecidos</code> puedes separar varios registros con <code class="font-mono">;</code> usando el formato <code class="font-mono">Alias|AAAA-MM-DD|Defuncion|Notas</code>.
+        </p>
+        <button id="btn-download-csv-tpl-2" type="button" class="btn mt-1">Descargar plantilla CSV de ejemplo</button>
+      </div>
+
+      <div class="space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <label for="csv-textarea" class="text-xs font-medium text-[var(--muted-foreground)]">Pega aquí las 2 filas CSV (encabezados + paciente):</label>
+          <label class="btn text-xs cursor-pointer">
+            Elegir archivo .csv
+            <input id="file-csv-input" type="file" accept=".csv,text/csv" class="hidden" />
+          </label>
+        </div>
+        <textarea id="csv-textarea" rows="6" class="field-input font-mono text-xs" placeholder="alias,sexo,fecha_nacimiento,...&#10;A.L.,mujer,1990-05-12,..."></textarea>
+      </div>
+
+      <div id="import-error" class="hidden text-xs text-[var(--error)]"></div>
+
+      <div class="flex items-center justify-end gap-2 pt-2 border-t border-[var(--border)]">
+        <button id="btn-cancel-import" type="button" class="btn">Cancelar</button>
+        <button id="btn-run-import" type="button" class="btn btn-primary">Importar y calcular Matriz 3×4</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'biodescodificacion_matriz_3x4_v1';
+
+      const MONTHS_ES = [
+        'Enero', 'Febrero', 'Marzo', 'Abril',
+        'Mayo', 'Junio', 'Julio', 'Agosto',
+        'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
+      ];
+
+      // Order in 3x4 grid (row by row, top-left to bottom-right)
+      // Row 1: 1, 2, 3 | Row 2: 4, 5, 6 | Row 3: 7, 8, 9 | Row 4: 10, 11, 12
+      const GRID_MONTHS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+
+      const HAMER_LAYERS = {
+        endodermo: {
+          title: 'Endodermo · Tronco cerebral',
+          short: 'Endodermo',
+          color: 'var(--chart-1)',
+          lateralidad: 'No depende de lateralidad diestro/zurdo (eje arcaico de entrada/salida).',
+          theme: 'Supervivencia básica: bocado (atrapar, tragar, digerir, asimilar o expulsar), aire vital, líquidos, reproducción arcaica.',
+          tissues: 'Submucosa gastrointestinal (esófago inferior, estómago mayor, intestino delgado, colon, recto), alvéolos pulmonares, túbulos colectores renales, glándulas salivales/lagrimales/parótida, parénquima hepático, páncreas exocrino, folículos tiroideos, próstata, endometrio uterino, oído medio (trompa de Eustaquio), células germinales (ovarios/testículos).',
+          caSymptoms: 'Aumento de función celular y secreción; proliferación/engrosamiento (adenocarcinoma o hiperplasia funcional). Habitualmente poco doloroso al inicio; pies fríos, insomnio, pérdida de apetito, rumiación.',
+          pclSymptoms: 'Desactivación del crecimiento, degradación caseificante/microbiana (hongos/micobacterias cuando aplica), inflamación, edema, sudores nocturnos, secreción, cansancio profundo y dolor sordo o visceral. Epicrisis breve (pico de síntomas/calambres).'
+        },
+        mesodermo_antiguo: {
+          title: 'Mesodermo antiguo · Cerebelo',
+          short: 'Mesod. antiguo',
+          color: 'var(--chart-3)',
+          lateralidad: 'Sí aplica lateralidad biológica (madre/hijos vs. pareja/iguales/padre).',
+          theme: 'Protección e integridad física/moral: ataque contra el cuerpo o el nido, sentirse manchado, sucio, desfigurado o desprotegido.',
+          tissues: 'Dermis (corión cutáneo), glándulas sebáceas y sudoríparas, glándulas mamarias (acinos/lóbulo), pleura (pulmón), pericardio (corazón), peritoneo (abdomen), omento, meninges (duramadre/aracnoides), vaina de mielina (según esquema clásico).',
+          caSymptoms: 'Proliferación/engrosamiento protector de la membrana o glándula (p. ej. melanomas/engrosamientos dérmicos, adenomas glandulares, mesotelioma). Síntomas de estrés/simpaticotonía.',
+          pclSymptoms: 'Encapsulación o degradación microbiana con inflamación local, derrames (pleural, pericárdico, ascitis si coexiste retención renal), posible supuración u olor fuerte, calor local y fatiga. Vigilar siempre manejo médico de derrames.'
+        },
+        mesodermo_nuevo: {
+          title: 'Mesodermo nuevo · Sustancia blanca',
+          short: 'Mesod. nuevo',
+          color: 'var(--chart-2)',
+          lateralidad: 'Sí aplica lateralidad biológica (madre/hijos vs. pareja/iguales/padre), además del significado específico de cada articulación o hueso.',
+          theme: 'Desvalorización e impotencia funcional: no ser suficiente, no sostener, no poder avanzar, no proteger, no rendir o sentirse inútil/superado.',
+          tissues: 'Huesos y médula ósea, cartílagos, tendones, ligamentos, fascia, músculos estriados (incluido miocardio), vasos sanguíneos y linfáticos, ganglios, bazo, tejido adiposo, corteza suprarrenal, parénquima renal, parénquima ovárico y testicular.',
+          caSymptoms: 'Reducción tisular / necrosis o micro-osteólisis (adelgazamiento de tendón, hueso o cartílago), pérdida funcional o debilidad, anemia (si afecta médula). Suele cursar con poco o nulo dolor agudo.',
+          pclSymptoms: 'Reconstrucción y refuerzo del tejido ("grupo de lujo"): edema, inflamación intensa, calor y dolor agudo (p. ej. tendinitis, artritis, osteosarcoma/callo óseo, fatiga extrema). Dolor suele acentuarse al descansar; epicrisis con calambres o pico doloroso. Cronicidad = recaídas en rail.'
+        },
+        ectodermo: {
+          title: 'Ectodermo · Corteza cerebral',
+          short: 'Ectodermo',
+          color: 'var(--chart-4)',
+          lateralidad: 'Sí aplica lateralidad biológica (madre/hijos vs. pareja/iguales/padre) y estado hormonal/constelación en conflictos territoriales.',
+          theme: 'Relación, territorio y contacto: separación deseada/no deseada, miedo frontal o en la nuca, rencor/injusticia territorial, identidad, susto en el territorio, expresión/comunicación.',
+          tissues: 'Epidermis, cabello/uñas, mucosas escamosas (boca, esófago superior, curvatura menor gástrica, vías biliares/pancreáticas, laringe, bronquios, cuello uterino, vagina, vejiga/uretra, recto distal), conductos mamarios y tiroideos, periostio, nervios/retina/córnea/cóclea, esmalte dental, arterias/venas coronarias, neuronas motoras.',
+          caSymptoms: 'Según el órgano: ulceración o adelgazamiento mucoso/epidérmico (pérdida de sensibilidad/piel seca/fría) O pérdida de función sin úlcera (p. ej. parálisis motora, sordera, diabetes/hipoglucemia funcional). Frecuente frialdad emocional u obsesión mental.',
+          pclSymptoms: 'Relleno/cicatrización de úlceras con enrojecimiento, prurito, edema, secreción o hipersensibilidad (dermatitis, eczema, cistitis, bronquitis, laringitis, sinusitis, hepatitis en vías biliares). Epicrisis característica (crisis de ausencia, estornudo, espasmo, migraña vascular, ataque asmático).'
+        }
+      };
+
+      const ANATOMY_DICTIONARY = [
+        // ---- MUSCULOESQUELÉTICO (Mesodermo nuevo) ----
+        {
+          id: 'hombro', system: 'Musculoesquelético', region: 'Hombro / manguito rotador',
+          tissue: 'Tendones, ligamentos, cápsula y hueso', layer: 'mesodermo_nuevo',
+          keywords: 'hombro tendinitis manguito rotador bursitis supraespinoso brazo carga',
+          symbolicMeaning: 'Sostener, cargar responsabilidades, proteger/abrazar, empujar o ejecutar un rol.',
+          conflicts: 'Desvalorización funcional/ejecutiva: "no soy suficiente", "cargo demasiado solo/a", "no puedo fallar ni soltar el control", culpa o impotencia ante un vínculo (lado según lateralidad).',
+          caSummary: 'Desgaste o micro-fisura tendinosa/ósea, leve rigidez o sensación de debilidad.',
+          pclSummary: 'Tendinitis, bursitis, dolor agudo e inflamación (suele agravarse al descansar o al delegar). Cronicidad por recaídas en rail.'
+        },
+        {
+          id: 'cervical', system: 'Musculoesquelético', region: 'Columna cervical / cuello',
+          tissue: 'Vértebras, discos, músculos y tendones cervicales', layer: 'mesodermo_nuevo',
+          keywords: 'cervical cuello torticolis nuca contractura hernia cervical',
+          symbolicMeaning: 'Integridad moral/intelectual, flexibilidad para mirar alrededor y alinear cabeza con cuerpo.',
+          conflicts: 'Desvalorización intelectual o moral: "no doy la talla con mis ideas", rigidez o sentirse juzgado/injustamente tratado; no poder "doblar la cabeza" o sentirse impotente para mirar una solución.',
+          caSummary: 'Pérdida de densidad vertebral/discal o tensión silenciosa.',
+          pclSummary: 'Contractura intensa, tortícolis, dolor inflamatorio o protusión/edema discal.'
+        },
+        {
+          id: 'dorsal', system: 'Musculoesquelético', region: 'Columna dorsal / omóplatos',
+          tissue: 'Vértebras dorsales, costillas y musculatura', layer: 'mesodermo_nuevo',
+          keywords: 'dorsal espalda media omoplato escapula costillas',
+          symbolicMeaning: 'Sostén afectivo y sensación de apoyo/respaldo familiar.',
+          conflicts: 'Desvalorización por falta de apoyo o sentir que "nadie me cubre la espalda"; llevar una carga afectiva o de culpa encima.',
+          caSummary: 'Micro-descalcificación / debilidad muscular poco sintomática.',
+          pclSummary: 'Dorsalgia inflamatoria, espasmo o rigidez al soltar la tensión.'
+        },
+        {
+          id: 'lumbar', system: 'Musculoesquelético', region: 'Columna lumbar / espalda baja',
+          tissue: 'Vértebras lumbares, discos, ligamentos y musculatura', layer: 'mesodermo_nuevo',
+          keywords: 'lumbar lumbalgia espalda baja hernia discal sacro ciatica',
+          symbolicMeaning: 'Soporte central de la vida, seguridad económica/material y sostén del clan.',
+          conflicts: 'Desvalorización estructural o económica: "no puedo sostener a mi familia", falta de apoyo de la pareja/padres, sentir que "se me cae el techo encima".',
+          caSummary: 'Adelgazamiento óseo/discal o rigidez basal.',
+          pclSummary: 'Lumbalgia aguda, inflamación, edema discal o irritación ciática (reparación dolorosa).'
+        },
+        {
+          id: 'cadera', system: 'Musculoesquelético', region: 'Cadera / pelvis',
+          tissue: 'Cabeza femoral, articulación, ligamentos y pelvis', layer: 'mesodermo_nuevo',
+          keywords: 'cadera pelvis artrosis coxartrosis pubalgia ingle',
+          symbolicMeaning: 'Fuerza de sostén, avance sexual/pareja y capacidad de "enfrentar" o aguantar una situación.',
+          conflicts: 'Desvalorización profunda ("no puedo más", "no puedo soportar/aguantar esto") o conflicto de oposición/ sexualidad-territorio.',
+          caSummary: 'Osteólisis/desgaste articular silencioso.',
+          pclSummary: 'Dolor al apoyar o descansar, inflamación articular, rigidez.'
+        },
+        {
+          id: 'rodilla', system: 'Musculoesquelético', region: 'Rodilla / meniscos / ligamentos',
+          tissue: 'Cartílago, meniscos, ligamentos y rótula', layer: 'mesodermo_nuevo',
+          keywords: 'rodilla menisco ligamento rotula artrosis gonalgia',
+          symbolicMeaning: 'Flexibilidad, humildad/sometimiento, dirección y capacidad de avanzar sin "doblegarse".',
+          conflicts: 'Desvalorización deportiva o de rendimiento; conflicto de dirección o sumisión ("me cuesta ceder/obedecer", "me obligan a arrodillarme").',
+          caSummary: 'Desgaste de cartílago/menisco o inestabilidad.',
+          pclSummary: 'Derrame articular, hinchazón, dolor agudo y calor en la rodilla.'
+        },
+        {
+          id: 'tobillo_pie', system: 'Musculoesquelético', region: 'Tobillo / pie / fascitis plantar',
+          tissue: 'Tendones, ligamentos, fascia plantar y huesos del pie', layer: 'mesodermo_nuevo',
+          keywords: 'tobillo esguince pie talon fascitis plantar espolon aquiles',
+          symbolicMeaning: 'Raíz, estabilidad, arraigo y paso firme hacia una dirección.',
+          conflicts: 'Desvalorización al avanzar o cambiar de rumbo: "no piso firme", sentirse atrapado/sin salida, no saber qué camino tomar o separarse de una raíz/hogar.',
+          caSummary: 'Debilidad ligamentaria/tendinosa silenciosa.',
+          pclSummary: 'Esguince recurrente, fascitis, espolón (calcificación de reparación) o edema de tobillo.'
+        },
+        {
+          id: 'mano_muneca', system: 'Musculoesquelético', region: 'Mano / muñeca / túnel carpiano',
+          tissue: 'Huesos, tendones, ligamentos y fascia', layer: 'mesodermo_nuevo',
+          keywords: 'mano muneca dedos tunel carpiano artritis artrosis agarre',
+          symbolicMeaning: 'Hacer, agarrar, soltar, trabajar, precisión y caricia/contacto manual.',
+          conflicts: 'Desvalorización manual o laboral: "se me escapa de las manos", "no soy hábil/capaz", "no puedo retener o soltar a alguien/algo".',
+          caSummary: 'Adelgazamiento tendinoso/óseo, ligera torpeza.',
+          pclSummary: 'Inflamación, hormigueo por edema (túnel carpiano), rigidez dolorosa en articulaciones.'
+        },
+        {
+          id: 'codo', system: 'Musculoesquelético', region: 'Codo (epicondilitis / epitrocleitis)',
+          tissue: 'Tendones e inserciones óseas del codo', layer: 'mesodermo_nuevo',
+          keywords: 'codo epicondilitis tenista golfista antebrazo',
+          symbolicMeaning: 'Abrir paso ("sacar los codos"), defender espacio, aceptar o rechazar en el trabajo.',
+          conflicts: 'Impotencia/desvalorización laboral o de competencia: querer "abrazar/retener" (cara interna) o "apartar/golpear/defender" (cara externa) sin lograrlo.',
+          caSummary: 'Micro-desgaste en inserción tendinosa.',
+          pclSummary: 'Dolor localizado agudo e inflamación al extender/agarrar y en reposo.'
+        },
+        {
+          id: 'fibromialgia', system: 'Musculoesquelético', region: 'Músculos / dolor generalizado',
+          tissue: 'Músculo estriado, fascia y tendones (múltiples focos)', layer: 'mesodermo_nuevo',
+          keywords: 'fibromialgia musculo contractura calambre fatiga dolor general',
+          symbolicMeaning: 'Movimiento, acción, sentirse bloqueado/atrapado entre direcciones opuestas.',
+          conflicts: 'Desvalorización global o conflicto motor ("quiero ir hacia allá pero me quedo congelado/a"), lealtades familiares de sacrificio o sobresfuerzo sostenido.',
+          caSummary: 'Pérdida de fuerza/tono o sensación de impotencia corporal.',
+          pclSummary: 'Dolores migratorios, hipersensibilidad, fatiga intensa y calambres en epicrisis.'
+        },
+
+        // ---- DIGESTIVO (Endodermo / Ectodermo mixto) ----
+        {
+          id: 'boca_dientes', system: 'Digestivo', region: 'Boca / encías / dientes',
+          tissue: 'Dentina y hueso alveolar (mesod. nuevo) · Esmalte/mucosa (ectodermo)', layer: 'mesodermo_nuevo',
+          keywords: 'diente muela encia gingivitis bruxismo caries mandibula atm',
+          symbolicMeaning: 'Morder, defenderse, atrapar el "bocado" y marcar límites verbales o emocionales.',
+          conflicts: 'No poder "morder" o responder a una agresión; sentirse sin derecho a defenderse (dentina/ATM: mesod. nuevo). Si es esmalte/mucosa: ectodermo (no poder expresar o miedo a morder).',
+          caSummary: 'Bruxismo/tensión o desmineralización/úlcera mucosa.',
+          pclSummary: 'Inflamación gingival, sensibilidad aguda, dolor dental o absceso.'
+        },
+        {
+          id: 'estomago', system: 'Digestivo', region: 'Estómago (gastritis / úlcera / acidez)',
+          tissue: 'Cuerpo/mucosa glandular (endodermo) · Curvatura menor (ectodermo)', layer: 'ectodermo',
+          keywords: 'estomago gastritis ulcera acidez reflujo hernia hiatal digestion',
+          symbolicMeaning: 'Asimilar o digerir una situación, palabra o injusticia.',
+          conflicts: 'Curvatura menor (ectodermo): contrariedad/rencor territorial ("no lo trago"). Resto del estómago (endodermo): "bocado" indigesto que cuesta asimilar.',
+          caSummary: 'Ectodermo: úlcera dolorosa en estrés. Endodermo: crecimiento/secreción ácida para digerir.',
+          pclSummary: 'Ectodermo: alivio del dolor con inflamación/sangrado breve; epicrisis con vómito o dolor agudo. Endodermo: degradación/cansancio.'
+        },
+        {
+          id: 'higado_vesicula', system: 'Digestivo', region: 'Hígado / vesícula / vías biliares',
+          tissue: 'Parénquima (endodermo) · Vías biliares (ectodermo)', layer: 'endodermo',
+          keywords: 'higado vesicula bilis calculos colico colesterol higado graso',
+          symbolicMeaning: 'Reserva vital, rabia/rencor, carencia y miedo a "morir de hambre" o perder recursos.',
+          conflicts: 'Parénquima (endodermo): miedo profundo a carencia económica o alimentaria. Vías biliares/vesícula (ectodermo): rencor/ira en el territorio o injusticia no resuelta.',
+          caSummary: 'Endodermo: aumento funcional/nódulos. Ectodermo: ulceración de conductos.',
+          pclSummary: 'Cólicos, inflamación de conductos (hepatitis/vesícula), ictericia, fatiga y sudores nocturnos.'
+        },
+        {
+          id: 'pancreas', system: 'Digestivo', region: 'Páncreas (glucosa / digestión)',
+          tissue: 'Glándula exocrina (endodermo) · Islotes alfa/beta (ectodermo)', layer: 'endodermo',
+          keywords: 'pancreas diabetes glucosa insulina hipoglucemia pancreatitis',
+          symbolicMeaning: 'Dulzura de la vida, herencia, "bocado" familiar y resistencia/repugnancia.',
+          conflicts: 'Exocrino (endodermo): pelea por un "bocado" o herencia indignante. Glucosa/diabetes (ectodermo): resistencia frontal + miedo/repugnancia.',
+          caSummary: 'Exocrino: hiperfunción. Endocrino: alteración funcional de glucemia.',
+          pclSummary: 'Inflamación pancreática (si exocrino), fatiga o normalización fluctuante de glucemia.'
+        },
+        {
+          id: 'intestino_delgado', system: 'Digestivo', region: 'Intestino delgado',
+          tissue: 'Submucosa absorbente (endodermo)', layer: 'endodermo',
+          keywords: 'intestino delgado diarrea absorcion celiaquia crohn hinchazon',
+          symbolicMeaning: 'Asimilar y absorber lo nutritivo de la vida o de una experiencia.',
+          conflicts: 'Bocado difícil de asimilar unido a miedo a carencia o indignación ("no puedo creer que me pasara esto").',
+          caSummary: 'Engrosamiento/hiperfunción absorbente o leve molestia.',
+          pclSummary: 'Diarrea, inflamación, cólicos, sudoración nocturna y agotamiento.'
+        },
+        {
+          id: 'colon', system: 'Digestivo', region: 'Colon / intestino grueso / recto',
+          tissue: 'Submucosa intestinal (endodermo) · Recto distal (ectodermo)', layer: 'endodermo',
+          keywords: 'colon colitis intestino irritable estreñimiento diverticulos hemorroides recto',
+          symbolicMeaning: 'Soltar, evacuar lo viejo/tóxico, perdonar una "guarrada" o traición.',
+          conflicts: 'Endodermo (colon): "guarrada" o acción sucia difícil de evacuar/soltar. Estreñimiento: retener o no querer perder. Recto distal (ectodermo): identidad o lugar en el territorio.',
+          caSummary: 'Aumento de función/pólipos en silencio; espasmo o estreñimiento.',
+          pclSummary: 'Colitis, diarrea, dolor espasmódico, sangrado o hemorroides en reparación.'
+        },
+
+        // ---- RESPIRATORIO ----
+        {
+          id: 'pulmones', system: 'Respiratorio', region: 'Pulmones / alvéolos',
+          tissue: 'Alvéolos pulmonares (endodermo)', layer: 'endodermo',
+          keywords: 'pulmon alveolo neumonia enfisema falta aire asfixia',
+          symbolicMeaning: 'Derecho a vivir, tomar espacio vital y miedo profundo a morir.',
+          conflicts: 'Miedo arcaico a la muerte (propia o de un ser querido) o sensación de asfixia vital ("no tengo espacio para respirar").',
+          caSummary: 'Proliferación alveolar / aumento de captación de oxígeno.',
+          pclSummary: 'Neumonía/inflamación, tos productiva, sudores nocturnos y cansancio.'
+        },
+        {
+          id: 'bronquios', system: 'Respiratorio', region: 'Bronquios / asma / tos',
+          tissue: 'Mucosa y musculatura bronquial (ectodermo)', layer: 'ectodermo',
+          keywords: 'bronquios bronquitis asma tos alergia respiratoria disnea',
+          symbolicMeaning: 'Aire, autonomía y protección del espacio/territorio personal.',
+          conflicts: 'Amenaza en el territorio (miedo a perder el espacio o a un intruso) o discusión tensa/ambiente "irrespirable".',
+          caSummary: 'Ulceración silenciosa de mucosa bronquial para ampliar paso de aire.',
+          pclSummary: 'Bronquitis, edema, flema y tos. Epicrisis: crisis de espasmo bronquial / asma.'
+        },
+        {
+          id: 'garganta_laringe', system: 'Respiratorio', region: 'Garganta / laringe / voz',
+          tissue: 'Mucosa escamosa laríngea (ectodermo) · Amígdalas (endodermo)', layer: 'ectodermo',
+          keywords: 'garganta laringe afonia disfonia faringitis amigdalas anginas tos',
+          symbolicMeaning: 'Expresión verbal, derecho a hablar, poner límites y miedo/susto súbito.',
+          conflicts: 'Laringe (ectodermo): miedo/susto inesperado que "deja sin voz". Amígdalas/faringe (endodermo): no poder atrapar o tragar/expulsar un bocado verbal.',
+          caSummary: 'Laringe: úlcera mucosa/tensión vocal. Amígdalas: aumento de volumen.',
+          pclSummary: 'Dolor al tragar, afonía, inflamación, anginas o laringitis al resolverse el susto.'
+        },
+        {
+          id: 'nariz_sinusitis', system: 'Respiratorio', region: 'Nariz / senos paranasales',
+          tissue: 'Mucosa nasal y paranasal (ectodermo)', layer: 'ectodermo',
+          keywords: 'nariz rinitis sinusitis alergia congestion olfato moqueo',
+          symbolicMeaning: 'Intuición, "oler" el peligro o algo que "huele mal" en el entorno.',
+          conflicts: 'Conflicto de "mal olor" simbólico: presentir una amenaza, traición o ambiente desagradable ("esto no me huele bien").',
+          caSummary: 'Sequedad/ulceración de mucosa nasal sin mucho moco.',
+          pclSummary: 'Congestión, rinitis, sinusitis, estornudos (epicrisis) y presión facial.'
+        },
+
+        // ---- PIEL Y ANEXOS ----
+        {
+          id: 'epidermis', system: 'Piel y anexos', region: 'Epidermis (dermatitis / eczema / psoriasis)',
+          tissue: 'Epidermis superficial (ectodermo)', layer: 'ectodermo',
+          keywords: 'piel epidermis eczema dermatitis psoriasis urticaria picazon alopecia',
+          symbolicMeaning: 'Contacto, frontera personal, caricia, separación y pertenencia.',
+          conflicts: 'Conflicto de separación: pérdida de un contacto deseado (querer tocar/ser abrazado) o imposición de un contacto no deseado (rechazo).',
+          caSummary: 'Piel seca, escamosa, pérdida de sensibilidad u olvido breve (memoria de separación).',
+          pclSummary: 'Enrojecimiento, picazón intensa (prurito), vesículas, eczema o brote al recuperar o soltar el contacto.'
+        },
+        {
+          id: 'dermis', system: 'Piel y anexos', region: 'Dermis / acné / melanoma',
+          tissue: 'Corión cutáneo / glándulas sebáceas (mesodermo antiguo)', layer: 'mesodermo_antiguo',
+          keywords: 'dermis acne grano melanoma quiste sebaceo mancha piel',
+          symbolicMeaning: 'Escudo protector, integridad física y dignidad frente a juicios.',
+          conflicts: 'Sentirse atacado, agredido, "manchado", sucio o desfigurado en esa zona del cuerpo.',
+          caSummary: 'Engrosamiento o nódulo protector local (acné cerrado, lesión pigmentada).',
+          pclSummary: 'Inflamación, pus/secreción, posible mal olor y cicatrización.'
+        },
+
+        // ---- ENDOCRINO / CABEZA / SENTIDOS ----
+        {
+          id: 'tiroides', system: 'Endocrino / Cabeza', region: 'Tiroides (hipo / hipertiroidismo)',
+          tissue: 'Folículos tiroideos (endodermo) · Conductos tiroideos (ectodermo)', layer: 'endodermo',
+          keywords: 'tiroides hipotiroidismo hipertiroidismo hashimoto nodulo cuello',
+          symbolicMeaning: 'Ritmo del tiempo, urgencia y capacidad de reaccionar rápido o frenar.',
+          conflicts: 'Folículos (endodermo): "debo ser más rápido/lento" para atrapar o evitar un bocado (sensación de urgencia). Conductos (ectodermo): impotencia frontal ("no puedo hacer nada").',
+          caSummary: 'Hiperfunción / aumento de hormona o nódulo (en fase activa de urgencia).',
+          pclSummary: 'Tendencia a agotamiento/hipotiroidismo en reparación prolongada o inflamación local.'
+        },
+        {
+          id: 'migrana_cabeza', system: 'Endocrino / Cabeza', region: 'Cabeza / migraña / cefalea',
+          tissue: 'Vasos/meninges/corteza (ectodermo / mesodermo antiguo) · Periostio', layer: 'ectodermo',
+          keywords: 'cabeza migrana cefalea jaqueca presion',
+          symbolicMeaning: 'Control mental, hiperexigencia y "darle vueltas" a una decisión.',
+          conflicts: 'Impotencia intelectual, querer resolver todo desde la razón, desacuerdo entre pensar/sentir. Muchas migrañas aparecen en la fase de descanso/relajación (PCL/epicrisis) tras estrés sostenido.',
+          caSummary: 'Tensión mental, vasoconstricción, foco obsesivo.',
+          pclSummary: 'Edema/vasodilatación, dolor pulsátil (frecuente en fin de semana o vacaciones), fotofobia.'
+        },
+        {
+          id: 'oido', system: 'Endocrino / Cabeza', region: 'Oído (otitis / tinnitus / hipoacusia)',
+          tissue: 'Oído medio (endodermo) · Oído interno/nervio auditivo (ectodermo)', layer: 'endodermo',
+          keywords: 'oido otitis tinnitus acufeno zumbido sordera vertigo',
+          symbolicMeaning: 'Escuchar, recibir información o rechazar palabras que duelen.',
+          conflicts: 'Oído medio (endodermo): "bocado auditivo" que no logro atrapar o no quiero oír. Oído interno/tinnitus (ectodermo): "no quiero/no puedo creer lo que oigo".',
+          caSummary: 'Hiperfunción o zumbido/pérdida auditiva funcional.',
+          pclSummary: 'Otitis, dolor, inflamación y líquido/secreción en oído medio.'
+        },
+        {
+          id: 'ojos', system: 'Endocrino / Cabeza', region: 'Ojos (visión / conjuntivitis / retina)',
+          tissue: 'Córnea/conjuntiva/retina (ectodermo)', layer: 'ectodermo',
+          keywords: 'ojo vision miopia astigmatismo conjuntivitis orzuelo retina catarata',
+          symbolicMeaning: 'Mirar la realidad, anticipar peligro y contacto visual.',
+          conflicts: 'Conjuntiva/córnea: separación visual ("dejar de ver" a alguien). Retina: miedo "por detrás" (no saber qué viene). Miopía/hipermetropía: necesidad de ver mejor de cerca o lejos.',
+          caSummary: 'Tensión/visión borrosa o úlcera corneal indolora.',
+          pclSummary: 'Conjuntivitis, picor, lagrimeo, inflamación o enrojecimiento.'
+        },
+
+        // ---- CARDIOVASCULAR / LINFÁTICO ----
+        {
+          id: 'corazon', system: 'Cardiovascular / Linfático', region: 'Corazón / pericardio / arterias',
+          tissue: 'Pericardio (mesod. antiguo) · Miocardio (mesod. nuevo) · Coronarias (ectodermo)', layer: 'ectodermo',
+          keywords: 'corazon pericardio arritmia taquicardia presion hipertension coronaria infarto',
+          symbolicMeaning: 'Casa, territorio afectivo, amor, ritmo vital y mando.',
+          conflicts: 'Coronarias (ectodermo): pérdida de territorio o frustración afectiva. Pericardio (mesod. antiguo): miedo/ataque directo al corazón. Miocardio (mesod. nuevo): sentirse desbordado o superado por la carga.',
+          caSummary: 'Taquicardia, tensión o ulceración coronaria silenciosa.',
+          pclSummary: 'Inflamación, fatiga o crisis en epicrisis. Atención: siempre prioridad médica inmediata en síntomas cardíacos.'
+        },
+        {
+          id: 'circulacion_varices', system: 'Cardiovascular / Linfático', region: 'Venas / várices / linfático',
+          tissue: 'Vasos sanguíneos y linfáticos (mesodermo nuevo)', layer: 'mesodermo_nuevo',
+          keywords: 'venas varices piernas hinchadas edema circulacion linfatico ganglios',
+          symbolicMeaning: 'Retorno al hogar, circulación de afecto/dinero y sensación de "lastre".',
+          conflicts: 'Venas (mesod. nuevo): querer "volver a casa" o sentir un lastre pesado ("cadena al pie"). Linfáticos/ganglios: desvalorización o falta de defensa/protección en la zona.',
+          caSummary: 'Debilidad de pared vascular o ganglionar.',
+          pclSummary: 'Inflamación, várices dolorosas, ganglios hinchados y retención de líquidos (mayor si coexiste miedo existencial/túbulos renales).'
+        },
+
+        // ---- URINARIO / REPRODUCTIVO ----
+        {
+          id: 'vejiga_urinario', system: 'Urinario / Reproductivo', region: 'Vejiga / uretra (cistitis)',
+          tissue: 'Mucosa urinaria (ectodermo) · Submucosa trígono (endodermo)', layer: 'ectodermo',
+          keywords: 'vejiga cistitis orina uretra infeccion urinaria incontinencia',
+          symbolicMeaning: 'Marcar territorio, límites propios y organización del espacio.',
+          conflicts: 'Ectodermo: no poder marcar o defender los límites del territorio (frecuente intrusión o falta de espacio propio).',
+          caSummary: 'Ulceración mucosa indolora, mayor urgencia.',
+          pclSummary: 'Cistitis, ardor al orinar, inflamación y espasmos (epicrisis).'
+        },
+        {
+          id: 'rinones', system: 'Urinario / Reproductivo', region: 'Riñones / líquidos',
+          tissue: 'Túbulos colectores (endodermo) · Parénquima renal (mesodermo nuevo)', layer: 'endodermo',
+          keywords: 'rinon retencion liquidos calculo pielonefritis edemas nefritis',
+          symbolicMeaning: 'Existencia básica, abandono, miedo al desarraigo ("pez fuera del agua").',
+          conflicts: 'Túbulos colectores (endodermo): miedo existencial profundo, sentirse solo/abandonado o fuera de lugar (provoca retención de líquidos). Parénquima (mesod. nuevo): conflicto con líquidos.',
+          caSummary: 'Retención de líquidos/oliguria (amplifica cualquier edema de reparación en otros órganos).',
+          pclSummary: 'Eliminación abundante de orina, sudor nocturno, inflamación o cálculo.'
+        },
+        {
+          id: 'mama', system: 'Urinario / Reproductivo', region: 'Glándula mamaria / conductos',
+          tissue: 'Glándula/acinos (mesodermo antiguo) · Conductos (ectodermo)', layer: 'mesodermo_antiguo',
+          keywords: 'mama seno pecho mastopatia quiste conducto mastitis',
+          symbolicMeaning: 'Nutrición, protección y cuidado del nido (según lateralidad: madre/hijos vs. pareja).',
+          conflicts: 'Glándula (mesod. antiguo): preocupación intensa o conflicto en el "nido" (proteger/alimentar). Conductos (ectodermo): separación afectiva ("me arrancaron a alguien del pecho").',
+          caSummary: 'Glándula: nódulo protector. Conductos: ulceración/retracción silenciosa.',
+          pclSummary: 'Mastitis, inflamación, calor, sensibilidad intensa o secreción. Siempre seguimiento médico/mastología.'
+        },
+        {
+          id: 'utero_ovarios', system: 'Urinario / Reproductivo', region: 'Útero / ovarios / ciclo menstrual',
+          tissue: 'Endometrio (endodermo) · Parénquima ovárico (mesod. nuevo) · Cuello uterino (ectodermo)', layer: 'endodermo',
+          keywords: 'utero ovario mioma quiste ovarico endometriosis regla menstruacion amenorrea',
+          symbolicMeaning: 'Nido, fertilidad, pérdida/duelo, sexualidad y lugar femenino.',
+          conflicts: 'Endometrio (endodermo): conflicto del "nido" (miedo a perder embarazo o dificultad para concebir). Ovarios (mesod. nuevo): pérdida profunda o desvalorización/golpe bajo. Cuello uterino (ectodermo): frustración sexual/territorio.',
+          caSummary: 'Engrosamiento endometrial o necrosis/retraso ovárico silencioso.',
+          pclSummary: 'Sangrado abundante, quiste ovárico (reparación), cólicos, inflamación.'
+        }
+      ];
+
+      const REGION_PRESETS = [
+        { id: 'hombro', label: 'Hombro / Manguito' },
+        { id: 'lumbar', label: 'Espalda lumbar' },
+        { id: 'rodilla', label: 'Rodilla' },
+        { id: 'estomago', label: 'Estómago' },
+        { id: 'epidermis', label: 'Piel (epidermis)' },
+        { id: 'tiroides', label: 'Tiroides' },
+        { id: 'garganta_laringe', label: 'Garganta' },
+        { id: 'migrana_cabeza', label: 'Migraña' }
+      ];
+
+      const DEFAULT_TOOLS = [
+        { id: 'pnl', name: 'PNL (presencial / guía)', checked: true, notes: '' },
+        { id: 'hipnosis', name: 'Hipnosis ericksoniana', checked: true, notes: '' },
+        { id: 'psicomagia', name: 'Psicomagia / ritual proyectivo chamánico', checked: true, notes: '' },
+        { id: 'audio', name: 'Audio de tarea (7–21 días)', checked: true, notes: '' },
+        { id: 'medico', name: 'Seguimiento médico / fisioterapéutico paralelo', checked: true, notes: '' }
+      ];
+
+      function createDemoCase() {
+        return {
+          meta: {
+            alias: 'M. (Caso ficticio #01)',
+            sex: 'mujer',
+            dob: '1988-03-14',
+            consultDate: '2026-12-27',
+            laterality: 'diestra',
+            conception: '1987-06-14',
+            conceptionManual: false,
+            proyectoSentido: 'En julio de 1987 su padre atravesó una quiebra parcial y tuvo que sacar adelante solo el sostén económico de la familia.',
+            symptom: 'Tendinitis crónica en hombro derecho',
+            diagnosis: 'Tendinopatía del manguito rotador (sin desgarro)',
+            symptomDate: '2026-04',
+            medicalCare: 'Fisioterapia y seguimiento traumatológico activo.',
+            recentContext: 'En febrero de 2026 asumió la dirección de un área del negocio familiar tras el retiro del padre; siente que "no puede soltar el control ni fallar". Hace 2 semanas delegó un proyecto clave y aumentó el dolor/inflamación al descansar.'
+          },
+          hamer: {
+            layer: 'mesodermo_nuevo',
+            side: 'derecho',
+            phase: 'recaida',
+            region: 'Hombro / manguito rotador derecho: sostener, cargar, proteger, responder sin fallar en el rol.',
+            conflicts: 'Desvalorización funcional/ejecutiva vinculada al relevo laboral del padre. Posible ciclo (rail): estrés de control (CA) ↔ descanso/delegación (PCL dolorosa).'
+          },
+          settings: {
+            tolerance: 10,
+            onlyConsultante: false,
+            cyclic: false
+          },
+          clan: [
+            {
+              id: 'm_padre',
+              label: 'Padre',
+              category: 'nucleo',
+              birth: '1958-12-16',
+              death: '',
+              eventDesc: 'Retiro por problemas de espalda',
+              eventAge: '67',
+              eventDate: '2026-02',
+              notes: 'Negocio familiar; quiebra parcial en 1987-07 (durante gestación de M.).'
+            },
+            {
+              id: 'm_madre',
+              label: 'Madre',
+              category: 'nucleo',
+              birth: '1961-09-22',
+              death: '',
+              eventDesc: '',
+              eventAge: '',
+              eventDate: '',
+              notes: 'Administradora del negocio familiar.'
+            },
+            {
+              id: 'm_hermana',
+              label: 'Hermana menor',
+              category: 'nucleo',
+              birth: '1991-09-22',
+              death: '',
+              eventDesc: '',
+              eventAge: '',
+              eventDate: '',
+              notes: 'Misma fecha día/mes que la madre (22/09).'
+            },
+            {
+              id: 'm_pareja',
+              label: 'Pareja actual',
+              category: 'nucleo',
+              birth: '1986-05-05',
+              death: '',
+              eventDesc: '',
+              eventAge: '',
+              eventDate: '',
+              notes: 'Relación estable desde 2020.'
+            },
+            {
+              id: 'm_abuelo_m',
+              label: 'Abuelo materno (A.M.)',
+              category: 'ancestro',
+              birth: '1930-03-12',
+              death: '1995-10-20',
+              eventDesc: 'Accidente laboral en brazo derecho',
+              eventAge: '38',
+              eventDate: '1968',
+              notes: 'Carpintero; perdió movilidad parcial del brazo derecho a los 38 años.'
+            },
+            {
+              id: 'm_abuela_m',
+              label: 'Abuela materna (Ab.M.)',
+              category: 'ancestro',
+              birth: '1933-08-08',
+              death: '2001-03-14',
+              eventDesc: '',
+              eventAge: '',
+              eventDate: '',
+              notes: 'Falleció el día del cumpleaños #13 de M.'
+            },
+            {
+              id: 'm_quiebra',
+              label: 'Quiebra parcial del padre',
+              category: 'evento',
+              birth: '',
+              death: '',
+              eventDesc: 'Quiebra parcial (gestación de M.)',
+              eventAge: '',
+              eventDate: '1987-07',
+              notes: 'Proyecto Sentido: "sostener solo".'
+            }
+          ],
+          ficha: {
+            prehyp: 'Conflicto de desvalorización y sobrecarga de responsabilidad en el eje laboral/paterno (mesodermo nuevo, hombro derecho), activado por el relevo del negocio familiar a los 38 años en convergencia con: (a) mandato del Proyecto Sentido (quiebra paterna en julio 1987) y (b) memoria del abuelo materno (doble −2 días en marzo y lesión laboral en brazo derecho exactamente a los 38 años). La cronicidad sugiere alternancia entre control (CA) y descanso/delegación con dolor (PCL).',
+            alt: '1. Eje pareja / iguales (hombro derecho en mujer diestra): posible sensación de no ser suficiente o sobrecarga paralela en la relación.\n2. Factor puramente actual: exigencia real de adaptación al nuevo puesto y carga biomecánica.\n3. Duelo o adultificación a los 13 años (fecha de defunción de la abuela materna el mismo día del cumpleaños de M.).',
+            questions: '1. Al descansar tras delegar, ¿qué pensamiento exacto aparece sobre fallar o perder el control?\n2. ¿Qué sabes del accidente laboral de tu abuelo a los 38 años y cómo afectó a la familia?\n3. En tu relación de pareja actual, ¿también sientes que cargas responsabilidades sola?\n4. ¿Cómo recuerdas tu cumpleaños #13 cuando falleció tu abuela materna?',
+            objective: 'Permitir que M. delegue, confíe y descanse sin interpretarlo como fallo o peligro de colapso, devolviendo simbólicamente al padre y al abuelo sus propias cargas/historias para dirigir desde la elección y no desde la supervivencia.',
+            tools: [
+              { id: 'pnl', name: 'PNL (presencial / guía)', checked: true, notes: 'Reencuadre de "soltar = fallar", línea del tiempo (1968/1987 vs 2026) y anclaje de seguridad al delegar.' },
+              { id: 'hipnosis', name: 'Hipnosis ericksoniana', checked: true, notes: 'Metáfora del taller/mochila compartida y sugestiones poshipnóticas de reparación tranquila durante el descanso.' },
+              { id: 'psicomagia', name: 'Psicomagia / ritual proyectivo chamánico', checked: true, notes: 'Acto de devolución con dos objetos (carga paterna y esfuerzo del abuelo); quedarse con un símbolo ligero de dirección y apoyo.' },
+              { id: 'audio', name: 'Audio de tarea (7–21 días)', checked: true, notes: 'Audio de 10 min: respiración + anclaje ericksoniano para autorizar el descanso y delegar sin culpa.' },
+              { id: 'medico', name: 'Seguimiento médico / fisioterapéutico paralelo', checked: true, notes: 'Continuar fisioterapia y registrar evolución física semanal junto con la escala de tensión emocional.' }
+            ]
+          }
+        };
+      }
+
+      function createBlankCase() {
+        const today = new Date();
+        const yyyy = today.getFullYear();
+        const mm = String(today.getMonth() + 1).padStart(2, '0');
+        const dd = String(today.getDate()).padStart(2, '0');
+        return {
+          meta: {
+            alias: '',
+            sex: 'mujer',
+            dob: '',
+            consultDate: `${yyyy}-${mm}-${dd}`,
+            laterality: 'diestra',
+            conception: '',
+            conceptionManual: false,
+            proyectoSentido: '',
+            symptom: '',
+            diagnosis: '',
+            symptomDate: '',
+            medicalCare: '',
+            recentContext: ''
+          },
+          hamer: {
+            layer: '',
+            side: 'derecho',
+            phase: 'por_definir',
+            region: '',
+            conflicts: ''
+          },
+          settings: {
+            tolerance: 10,
+            onlyConsultante: false,
+            cyclic: false
+          },
+          clan: [
+            { id: uid(), label: 'Padre', category: 'nucleo', birth: '', death: '', eventDesc: '', eventAge: '', eventDate: '', notes: '' },
+            { id: uid(), label: 'Madre', category: 'nucleo', birth: '', death: '', eventDesc: '', eventAge: '', eventDate: '', notes: '' }
+          ],
+          ficha: {
+            prehyp: '',
+            alt: '',
+            questions: '',
+            objective: '',
+            tools: DEFAULT_TOOLS.map(t => ({ ...t }))
+          }
+        };
+      }
+
+      // ---- State ----
+      let state = loadState();
+      let ui = {
+        activeTab: 'matriz',
+        clanFilter: 'all',
+        kindFilter: 'all',
+        prioFilter: 'all',
+        selectedEntryId: null,
+        privacyDismissed: false,
+        dictSearch: '',
+        dictLayer: 'all',
+        dictSystem: 'all'
+      };
+
+      function uid() {
+        return 'id_' + Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.meta && Array.isArray(parsed.clan)) {
+              // Ensure tools exist
+              if (!parsed.ficha) parsed.ficha = { prehyp: '', alt: '', questions: '', objective: '', tools: DEFAULT_TOOLS.map(t => ({ ...t })) };
+              if (!Array.isArray(parsed.ficha.tools) || !parsed.ficha.tools.length) parsed.ficha.tools = DEFAULT_TOOLS.map(t => ({ ...t }));
+              if (!parsed.settings) parsed.settings = { tolerance: 10, onlyConsultante: false, cyclic: false };
+              return parsed;
+            }
+          }
+        } catch (e) { /* fallback to demo */ }
+        return createDemoCase();
+      }
+
+      let saveTimer = null;
+      function saveState() {
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            const el = document.getElementById('save-status');
+            if (el) el.textContent = 'Guardado local';
+          } catch (e) {
+            const el = document.getElementById('save-status');
+            if (el) el.textContent = 'No se pudo guardar localmente';
+          }
+        }, 120);
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => t.classList.remove('show'), 2400);
+      }
+
+      // ---- Date Parsing Helpers (timezone-safe!) ----
+      function parsePartialDate(str) {
+        if (!str || typeof str !== 'string') return null;
+        const s = str.trim();
+        if (!s) return null;
+        // YYYY-MM-DD
+        let m = s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/);
+        if (m) {
+          const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+          if (mo >= 1 && mo <= 12 && d >= 1 && d <= 31) return { y, m: mo, d, precision: 'day' };
+        }
+        // DD/MM/YYYY or DD-MM-YYYY
+        m = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/);
+        if (m) {
+          const d = Number(m[1]), mo = Number(m[2]), y = Number(m[3]);
+          if (mo >= 1 && mo <= 12 && d >= 1 && d <= 31) return { y, m: mo, d, precision: 'day' };
+        }
+        // YYYY-MM
+        m = s.match(/^(\d{4})[-/](\d{1,2})$/);
+        if (m) {
+          const y = Number(m[1]), mo = Number(m[2]);
+          if (mo >= 1 && mo <= 12) return { y, m: mo, d: null, precision: 'month' };
+        }
+        // MM/YYYY
+        m = s.match(/^(\d{1,2})[-/](\d{4})$/);
+        if (m) {
+          const mo = Number(m[1]), y = Number(m[2]);
+          if (mo >= 1 && mo <= 12) return { y, m: mo, d: null, precision: 'month' };
+        }
+        // YYYY
+        m = s.match(/^(\d{4})$/);
+        if (m) return { y: Number(m[1]), m: null, d: null, precision: 'year' };
+        return null;
+      }
+
+      function formatPD(pd) {
+        if (!pd) return '—';
+        if (pd.precision === 'day') return `${String(pd.d).padStart(2, '0')}/${String(pd.m).padStart(2, '0')}/${pd.y}`;
+        if (pd.precision === 'month') return `${String(pd.m).padStart(2, '0')}/${pd.y}`;
+        return String(pd.y);
+      }
+
+      function formatShortPD(pd) {
+        if (!pd) return '';
+        if (pd.precision === 'day') return `${String(pd.d).padStart(2, '0')}/${String(pd.m).padStart(2, '0')}/${pd.y}`;
+        if (pd.precision === 'month') return `${String(pd.m).padStart(2, '0')}/${pd.y}`;
+        return String(pd.y);
+      }
+
+      function calcAge(birthPD, refPD) {
+        if (!birthPD || !refPD) return null;
+        let age = refPD.y - birthPD.y;
+        if (birthPD.m && refPD.m) {
+          if (refPD.m < birthPD.m || (refPD.m === birthPD.m && birthPD.d && refPD.d && refPD.d < birthPD.d)) {
+            age -= 1;
+          }
+        }
+        return age >= 0 && age < 130 ? age : null;
+      }
+
+      function estimateConception(dobStr) {
+        const pd = parsePartialDate(dobStr);
+        if (!pd || pd.precision !== 'day') return '';
+        let y = pd.y, m = pd.m - 9, d = pd.d;
+        while (m <= 0) { m += 12; y -= 1; }
+        const maxDay = new Date(y, m, 0).getDate();
+        if (d > maxDay) d = maxDay;
+        return `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      }
+
+      function getColumn(month) {
+        return ((month - 1) % 3) + 1;
+      }
+
+      function dayDiff(d1, d2, cyclic) {
+        const abs = Math.abs(d1 - d2);
+        if (!cyclic) return abs;
+        return Math.min(abs, 30 - abs);
+      }
+
+      function comparePDChrono(a, b) {
+        if (!a || !b) return 0;
+        if (a.y !== b.y) return a.y - b.y;
+        if ((a.m || 0) !== (b.m || 0)) return (a.m || 0) - (b.m || 0);
+        return (a.d || 0) - (b.d || 0);
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // ---- Build Entries & Compute Resonances ----
+      function buildEntries() {
+        const entries = [];
+        const consultDob = parsePartialDate(state.meta.dob);
+        const consultName = state.meta.alias.trim() || 'Consultante';
+
+        // Consultante birth
+        if (consultDob && consultDob.m) {
+          entries.push({
+            id: 'consultante_nac',
+            personId: 'consultante',
+            label: consultName,
+            roleLabel: 'Nac. consultante',
+            kind: 'nacimiento',
+            isConsultante: true,
+            category: 'consultante',
+            pd: consultDob,
+            col: getColumn(consultDob.m),
+            notes: state.meta.symptom || ''
+          });
+        }
+        // Consultante conception
+        const concPD = parsePartialDate(state.meta.conception);
+        if (concPD && concPD.m) {
+          entries.push({
+            id: 'consultante_concep',
+            personId: 'consultante',
+            label: `Concepción ${consultName}`,
+            roleLabel: state.meta.conceptionManual ? 'Concep. manual' : 'Concep. est. (−9m)',
+            kind: 'concepcion',
+            isConsultante: true,
+            category: 'consultante',
+            pd: concPD,
+            col: getColumn(concPD.m),
+            notes: state.meta.proyectoSentido || ''
+          });
+        }
+        // Symptom onset
+        const symPD = parsePartialDate(state.meta.symptomDate);
+        if (symPD && symPD.m) {
+          entries.push({
+            id: 'consultante_sintoma',
+            personId: 'consultante',
+            label: 'Inicio síntoma',
+            roleLabel: state.meta.symptom || 'Síntoma principal',
+            kind: 'evento',
+            isConsultante: true,
+            category: 'consultante',
+            pd: symPD,
+            col: getColumn(symPD.m),
+            notes: state.meta.recentContext || ''
+          });
+        }
+
+        // Clan entries
+        state.clan.forEach(mem => {
+          const birthPD = parsePartialDate(mem.birth);
+          const deathPD = parsePartialDate(mem.death);
+          const evtPD = parsePartialDate(mem.eventDate);
+          const label = mem.label || 'Familiar';
+
+          if (birthPD && birthPD.m) {
+            entries.push({
+              id: `${mem.id}_nac`,
+              personId: mem.id,
+              label,
+              roleLabel: mem.category === 'aborto' ? 'Aborto / fecha' : 'Nacimiento',
+              kind: mem.category === 'aborto' ? 'aborto' : 'nacimiento',
+              isConsultante: false,
+              category: mem.category,
+              pd: birthPD,
+              col: getColumn(birthPD.m),
+              notes: mem.notes || ''
+            });
+          }
+          if (deathPD && deathPD.m) {
+            entries.push({
+              id: `${mem.id}_def`,
+              personId: mem.id,
+              label,
+              roleLabel: mem.category === 'aborto' ? 'Pérdida / aborto' : 'Defunción',
+              kind: mem.category === 'aborto' ? 'aborto' : 'defuncion',
+              isConsultante: false,
+              category: mem.category,
+              pd: deathPD,
+              col: getColumn(deathPD.m),
+              notes: mem.notes || ''
+            });
+          }
+          if (evtPD && evtPD.m) {
+            entries.push({
+              id: `${mem.id}_evt`,
+              personId: mem.id,
+              label: mem.category === 'evento' ? label : `${label}: ${mem.eventDesc || 'Evento'}`,
+              roleLabel: mem.eventAge ? `Evento (${mem.eventAge} a.)` : 'Evento clave',
+              kind: 'evento',
+              isConsultante: false,
+              category: mem.category,
+              pd: evtPD,
+              col: getColumn(evtPD.m),
+              notes: mem.notes || ''
+            });
+          }
+        });
+
+        return entries;
+      }
+
+      function computeAgeMirrors() {
+        const dob = parsePartialDate(state.meta.dob);
+        const ref = parsePartialDate(state.meta.consultDate);
+        const symPD = parsePartialDate(state.meta.symptomDate);
+        const currentAge = calcAge(dob, ref);
+        const symptomAge = calcAge(dob, symPD);
+        const targetAges = new Set();
+        if (currentAge !== null) targetAges.add(currentAge);
+        if (symptomAge !== null) targetAges.add(symptomAge);
+
+        const mirrors = [];
+        if (!targetAges.size) return { currentAge, symptomAge, mirrors };
+
+        state.clan.forEach(mem => {
+          const birthPD = parsePartialDate(mem.birth);
+          const deathPD = parsePartialDate(mem.death);
+          const dAge = calcAge(birthPD, deathPD);
+          if (dAge !== null && targetAges.has(dAge)) {
+            mirrors.push({
+              personId: mem.id,
+              label: mem.label,
+              age: dAge,
+              type: 'Edad de defunción',
+              desc: `${mem.label} falleció a los ${dAge} años`,
+              sameSide: hasSideMatch(mem.notes)
+            });
+          }
+          const eAgeNum = mem.eventAge !== '' && mem.eventAge !== null ? Number(mem.eventAge) : calcAge(birthPD, parsePartialDate(mem.eventDate));
+          if (eAgeNum !== null && !Number.isNaN(eAgeNum) && targetAges.has(eAgeNum) && (mem.eventDesc || mem.eventDate)) {
+            mirrors.push({
+              personId: mem.id,
+              label: mem.label,
+              age: eAgeNum,
+              type: 'Edad de evento clave',
+              desc: `${mem.label} — "${mem.eventDesc || 'Evento'}" a los ${eAgeNum} años`,
+              sameSide: hasSideMatch(mem.eventDesc + ' ' + mem.notes)
+            });
+          }
+        });
+
+        return { currentAge, symptomAge, mirrors };
+      }
+
+      function hasSideMatch(text) {
+        if (!text) return false;
+        const lower = text.toLowerCase();
+        const side = state.hamer.side;
+        if (side === 'derecho' && (lower.includes('derech') || lower.includes('hombro') || lower.includes('brazo'))) return true;
+        if (side === 'izquierdo' && (lower.includes('izquierd') || lower.includes('hombro') || lower.includes('brazo'))) return true;
+        return false;
+      }
+
+      function computeCrossings(entries, ageData) {
+        const tol = Number(state.settings.tolerance);
+        const cyclic = !!state.settings.cyclic;
+        const consultDob = parsePartialDate(state.meta.dob);
+        const mirrorIds = new Set(ageData.mirrors.map(m => m.personId));
+        const crossings = [];
+
+        for (let i = 0; i < entries.length; i++) {
+          for (let j = i + 1; j < entries.length; j++) {
+            const a = entries[i];
+            const b = entries[j];
+            if (a.col !== b.col) continue;
+            // Skip self person birth vs conception unless informative? Actually skip same person birth vs symptom if same day
+            if (a.personId === b.personId && a.kind === b.kind) continue;
+            if (a.personId === 'consultante' && b.personId === 'consultante') continue;
+
+            // Both need exact day for delta calculation; otherwise note column-only match if consultante involved
+            const hasDays = a.pd.precision === 'day' && b.pd.precision === 'day';
+            if (!hasDays) {
+              if (a.isConsultante || b.isConsultante) {
+                crossings.push({
+                  id: `${a.id}__${b.id}`,
+                  a, b,
+                  col: a.col,
+                  delta: null,
+                  reading: 'Misma columna (falta día exacto)',
+                  note: 'Completar el día exacto para confirmar si entra en ±' + tol + ' días.',
+                  prio: 'baja',
+                  score: 1
+                });
+              }
+              continue;
+            }
+
+            const delta = dayDiff(a.pd.d, b.pd.d, cyclic);
+            if (delta > tol) continue;
+
+            const readingInfo = classifyPair(a, b, delta, consultDob, mirrorIds, ageData);
+            crossings.push({
+              id: `${a.id}__${b.id}`,
+              a, b,
+              col: a.col,
+              delta,
+              reading: readingInfo.reading,
+              note: readingInfo.note,
+              prio: readingInfo.prio,
+              score: readingInfo.score
+            });
+          }
+        }
+
+        crossings.sort((x, y) => {
+          if (y.score !== x.score) return y.score - x.score;
+          const dx = x.delta === null ? 99 : x.delta;
+          const dy = y.delta === null ? 99 : y.delta;
+          return dx - dy;
+        });
+
+        return crossings;
+      }
+
+      function classifyPair(a, b, delta, consultDob, mirrorIds, ageData) {
+        const involvesConsult = a.isConsultante || b.isConsultante;
+        const cEntry = a.isConsultante ? a : (b.isConsultante ? b : null);
+        const oEntry = a.isConsultante ? b : a;
+        const sameMonth = a.pd.m === b.pd.m;
+
+        let reading = 'Resonancia de columna';
+        let noteParts = [];
+        let score = 0;
+
+        if (involvesConsult) score += 3;
+        if (delta <= 2) score += 4;
+        else if (delta <= 4) score += 3;
+        else if (delta <= 7) score += 1;
+        if (sameMonth) score += 1;
+
+        const pairKinds = new Set([a.kind, b.kind]);
+
+        if (cEntry && cEntry.id === 'consultante_nac') {
+          if (oEntry.kind === 'nacimiento') {
+            reading = 'Doble por nacimiento';
+            if (sameMonth) noteParts.push('Mismo mes');
+          } else if (oEntry.kind === 'defuncion') {
+            const cmp = comparePDChrono(oEntry.pd, consultDob);
+            if (cmp < 0) {
+              reading = 'Posible Yacente / Fantasma';
+              noteParts.push('Defunción previa al nacimiento');
+              score += 2;
+            } else {
+              reading = 'Aniversario / Heredero simbólico';
+              noteParts.push('Defunción posterior al nac. (revisar duelo)');
+              score += 1;
+            }
+          } else if (oEntry.kind === 'aborto') {
+            reading = 'Resonancia con aborto / no nacido';
+            noteParts.push('Explorar duelo bloqueado o rol de reemplazo');
+            score += 2;
+          } else if (oEntry.kind === 'evento') {
+            reading = 'Resonancia nac. ↔ evento clave';
+          }
+        } else if (cEntry && cEntry.id === 'consultante_concep') {
+          reading = 'Resonancia Proyecto Sentido';
+          noteParts.push('Coincide con fecha de concepción estimada');
+          score += 1;
+        } else if (cEntry && cEntry.id === 'consultante_sintoma') {
+          reading = 'Resonancia de inicio de síntoma';
+          score += 1;
+        } else {
+          if (pairKinds.size === 1 && pairKinds.has('nacimiento')) {
+            reading = 'Dobles dentro del clan';
+          } else if (pairKinds.has('defuncion')) {
+            reading = 'Vínculo nac. ↔ defunción (clan)';
+          } else if (pairKinds.has('aborto')) {
+            reading = 'Eco con aborto / no nacido (clan)';
+          } else {
+            reading = 'Eco de fechas en columna';
+          }
+        }
+
+        // Check age mirror convergence
+        const matchedMirrors = ageData.mirrors.filter(m => m.personId === a.personId || m.personId === b.personId);
+        if (matchedMirrors.length) {
+          score += 3;
+          noteParts.push(`Edad espejo (${matchedMirrors[0].age} a.)`);
+          if (matchedMirrors[0].sameSide) {
+            score += 2;
+            noteParts.push('Mismo lado/zona');
+          }
+        }
+
+        if (delta === 0) noteParts.unshift('Coincidencia exacta (0 d)');
+        else if (sameMonth && involvesConsult && delta <= 4) noteParts.unshift('Alta cercanía');
+
+        const prio = score >= 9 ? 'alta' : (score >= 5 ? 'media' : 'baja');
+        return { reading, note: noteParts.join(' · ') || 'Validar vínculo real en sesión.', prio, score };
+      }
+
+      // ---- Hamer Guidance Helpers ----
+      function getLateralityReading() {
+        const sex = state.meta.sex;
+        const lat = state.meta.laterality;
+        const side = state.hamer.side;
+
+        if (side === 'central') return 'En tejidos sin lateralidad biológica (p. ej. endodermo/algunos centrales), la regla diestro/zurdo no aplica del mismo modo.';
+        if (side === 'bilateral') return 'Afectación bilateral: explorar conflictos en ambos ejes (madre/hijos y pareja/iguales/padre) o una secuencia bilateral progresiva.';
+        if (lat === 'ambigua') return 'Lateralidad por confirmar (se recomienda test de aplauso). Sin ella, el eje lado derecho/izquierdo se mantiene abierto como hipótesis.';
+
+        // Standard Hamer lateralization rule (outside constellation / hormonal shifts)
+        // Diestra/o: right = pareja/padre/iguales/colegas; left = madre/hijos
+        // Zurda/o: reversed!
+        const isRight = side === 'derecho';
+        const isRightHanded = lat === 'diestra';
+        const partnerAxis = (isRight && isRightHanded) || (!isRight && !isRightHanded);
+
+        if (partnerAxis) {
+          return `<strong>${sex === 'mujer' ? 'Mujer' : 'Hombre'} ${lat} + lado ${side}:</strong> eje <strong>pareja / iguales / padre / colegas / trabajo</strong> (regla general de Hamer; confirmar siempre en sesión si hay cambio hormonal o constelación).`;
+        }
+        return `<strong>${sex === 'mujer' ? 'Mujer' : 'Hombre'} ${lat} + lado ${side}:</strong> eje <strong>madre / hijos / personas dependientes o protegidas</strong> (regla general de Hamer; confirmar siempre en sesión si hay cambio hormonal o constelación).`;
+      }
+
+      function getPhaseLabel(code) {
+        const map = {
+          ca: 'Fase Activa (CA)',
+          pcl_a: 'Reparación PCL-A (inflamación/edema)',
+          epicrisis: 'Epicrisis',
+          pcl_b: 'Reparación PCL-B (cicatrización)',
+          recaida: 'Crónica / Recaídas en rail (CA ↔ PCL)',
+          por_definir: 'Por confirmar en sesión'
+        };
+        return map[code] || code;
+      }
+
+      function getLayerLabel(code) {
+        return (HAMER_LAYERS[code] && HAMER_LAYERS[code].title) || 'Por seleccionar';
+      }
+
+      // ---- Render Functions ----
+      function renderAll() {
+        syncFormInputs();
+        renderHeaderChip();
+        renderHamerGuides();
+        renderSymptomSuggestions();
+        renderClanTable();
+        renderMatrixAndCrossings();
+        renderFicha();
+        renderDictionary();
+      }
+
+      function syncFormInputs() {
+        const m = state.meta;
+        setVal('c-alias', m.alias);
+        setVal('c-sex', m.sex);
+        setVal('c-dob', m.dob);
+        setVal('c-consult-date', m.consultDate);
+        setVal('c-laterality', m.laterality);
+        setVal('c-conception', m.conception);
+        setVal('c-proyecto-sentido', m.proyectoSentido);
+        setVal('c-symptom', m.symptom);
+        setVal('c-diagnosis', m.diagnosis);
+        setVal('c-symptom-date', m.symptomDate);
+        setVal('c-medical-care', m.medicalCare);
+        setVal('c-recent-context', m.recentContext);
+
+        const h = state.hamer;
+        setVal('h-layer', h.layer);
+        setVal('h-side', h.side);
+        setVal('h-phase', h.phase);
+        setVal('h-region', h.region);
+        setVal('h-conflicts', h.conflicts);
+
+        document.getElementById('ctrl-tolerance').value = state.settings.tolerance;
+        document.getElementById('readout-tolerance').textContent = `±${state.settings.tolerance} días`;
+        document.getElementById('ctrl-only-consultante').checked = !!state.settings.onlyConsultante;
+        document.getElementById('ctrl-cyclic').checked = !!state.settings.cyclic;
+
+        setVal('f-prehyp', state.ficha.prehyp);
+        setVal('f-alt', state.ficha.alt);
+        setVal('f-questions', state.ficha.questions);
+        setVal('f-objective', state.ficha.objective);
+
+        const age = calcAge(parsePartialDate(m.dob), parsePartialDate(m.consultDate));
+        const ageBadge = document.getElementById('computed-age-badge');
+        ageBadge.textContent = age !== null ? `${age} años` : 'Edad —';
+      }
+
+      function setVal(id, val) {
+        const el = document.getElementById(id);
+        if (el && document.activeElement !== el) el.value = val ?? '';
+      }
+
+      function renderHeaderChip() {
+        const chip = document.getElementById('header-case-chip');
+        const age = calcAge(parsePartialDate(state.meta.dob), parsePartialDate(state.meta.consultDate));
+        const alias = state.meta.alias.trim() || 'Sin alias';
+        const sym = state.meta.symptom.trim();
+        chip.innerHTML = `<span class="font-medium text-[var(--foreground)]">${escapeHtml(alias)}</span>` +
+          (age !== null ? `<span class="tabular-nums">· ${age} a.</span>` : '') +
+          (sym ? `<span class="truncate max-w-[200px]">· ${escapeHtml(sym)}</span>` : '');
+        document.getElementById('badge-clan-count').textContent = `(${state.clan.length})`;
+      }
+
+      function normalizeText(str) {
+        return String(str || '')
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '');
+      }
+
+      function findDictMatches(query) {
+        const q = normalizeText(query).trim();
+        if (!q || q.length < 3) return [];
+        const tokens = q.split(/[\s,;/()·]+/).filter(t => t.length >= 3);
+        if (!tokens.length) return [];
+
+        const scored = ANATOMY_DICTIONARY.map(item => {
+          const hay = normalizeText(`${item.region} ${item.tissue} ${item.keywords}`);
+          let hits = 0;
+          tokens.forEach(tok => {
+            if (hay.includes(tok)) hits += 1;
+          });
+          return { item, hits };
+        }).filter(x => x.hits > 0);
+
+        scored.sort((a, b) => b.hits - a.hits);
+        return scored.slice(0, 3).map(x => x.item);
+      }
+
+      function applyDictionaryEntry(entryId, goToCaso) {
+        const item = ANATOMY_DICTIONARY.find(x => x.id === entryId);
+        if (!item) return;
+        state.hamer.layer = item.layer;
+        state.hamer.region = `${item.region}: ${item.symbolicMeaning}`;
+        state.hamer.conflicts = item.conflicts;
+        saveState();
+        syncFormInputs();
+        renderHamerGuides();
+        renderSymptomSuggestions();
+        renderFicha();
+        if (goToCaso) switchTab('caso');
+        showToast(`Aplicado: ${item.region} (${HAMER_LAYERS[item.layer].short})`);
+      }
+
+      function renderSymptomSuggestions() {
+        const box = document.getElementById('symptom-dict-suggestions');
+        if (!box) return;
+        const combined = `${state.meta.symptom || ''} ${state.meta.diagnosis || ''}`.trim();
+        const matches = findDictMatches(combined);
+        if (!matches.length) {
+          box.classList.add('hidden');
+          box.innerHTML = '';
+          return;
+        }
+        box.classList.remove('hidden');
+        box.innerHTML = `
+          <div class="text-[var(--muted-foreground)] font-medium">Coincidencia en diccionario NMG (haz clic para aplicar capa, región y conflicto):</div>
+          <div class="flex flex-wrap gap-1.5">
+            ${matches.map(item => {
+              const l = HAMER_LAYERS[item.layer];
+              return `<button type="button" data-apply-dict="${escapeHtml(item.id)}" class="chip" style="border-color: color-mix(in srgb, ${l.color} 45%, transparent); color: var(--foreground);">
+                <span class="w-2 h-2 rounded-full" style="background: ${l.color};"></span>
+                <span>${escapeHtml(item.region)}</span>
+                <span class="text-[var(--muted-foreground)]">→ ${escapeHtml(l.short)}</span>
+              </button>`;
+            }).join('')}
+          </div>
+        `;
+        box.querySelectorAll('[data-apply-dict]').forEach(btn => {
+          btn.addEventListener('click', () => applyDictionaryEntry(btn.getAttribute('data-apply-dict'), false));
+        });
+      }
+
+      function renderHamerGuides() {
+        const layerEl = document.getElementById('hamer-layer-guide');
+        const info = HAMER_LAYERS[state.hamer.layer];
+        if (info) {
+          layerEl.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-semibold text-[var(--foreground)]">${escapeHtml(info.title)}</div>
+              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background: ${info.color};"></span>
+            </div>
+            <p class="text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">Conflictos generales:</strong> ${escapeHtml(info.theme)}</p>
+            <p class="text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">Tejidos / órganos:</strong> ${escapeHtml(info.tissues)}</p>
+            <p class="text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">Fase Activa (CA):</strong> ${escapeHtml(info.caSymptoms)}</p>
+            <p class="text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">Reparación (PCL):</strong> ${escapeHtml(info.pclSymptoms)}</p>
+          `;
+        } else {
+          layerEl.innerHTML = `<p class="text-[var(--muted-foreground)]">Selecciona una capa embrionaria (o aplica una región desde el <strong>Diccionario NMG</strong>) para ver tejidos, conflictos generales y síntomas típicos de CA vs. PCL.</p>`;
+        }
+
+        const latEl = document.getElementById('hamer-laterality-guide');
+        const matchedItems = findDictMatches(`${state.meta.symptom || ''} ${state.meta.diagnosis || ''} ${state.hamer.region || ''}`);
+        const exactHint = matchedItems.length ? matchedItems[0] : null;
+        latEl.innerHTML = `
+          <div class="font-semibold text-[var(--foreground)]">Lateralidad aplicada · ${escapeHtml(getPhaseLabel(state.hamer.phase))}</div>
+          <p class="text-[var(--muted-foreground)]">${getLateralityReading()}</p>
+          ${info ? `<p class="text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">Regla de capa:</strong> ${escapeHtml(info.lateralidad)}</p>` : ''}
+          ${exactHint ? `
+            <div class="pt-2 mt-1 border-t border-[var(--border)] space-y-1">
+              <div class="font-medium text-[var(--foreground)]">Guía rápida · ${escapeHtml(exactHint.region)}</div>
+              <p class="text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">CA:</strong> ${escapeHtml(exactHint.caSummary)}</p>
+              <p class="text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">PCL:</strong> ${escapeHtml(exactHint.pclSummary)}</p>
+            </div>
+          ` : ''}
+        `;
+      }
+
+      function renderRegionPresets() {
+        const wrap = document.getElementById('region-presets');
+        wrap.innerHTML = REGION_PRESETS.map(p =>
+          `<button type="button" class="chip" data-region-preset="${escapeHtml(p.id)}">${escapeHtml(p.label)}</button>`
+        ).join('');
+        wrap.querySelectorAll('[data-region-preset]').forEach(btn => {
+          btn.addEventListener('click', () => applyDictionaryEntry(btn.getAttribute('data-region-preset'), false));
+        });
+      }
+
+      function initDictionaryFilters() {
+        const sysSelect = document.getElementById('dict-system-filter');
+        if (!sysSelect) return;
+        const systems = Array.from(new Set(ANATOMY_DICTIONARY.map(x => x.system)));
+        sysSelect.innerHTML = `<option value="all">Todos los sistemas (${ANATOMY_DICTIONARY.length})</option>` +
+          systems.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+      }
+
+      function renderDictionary() {
+        const layersGrid = document.getElementById('dict-layers-grid');
+        if (layersGrid) {
+          layersGrid.innerHTML = Object.entries(HAMER_LAYERS).map(([key, l]) => {
+            const isActive = state.hamer.layer === key;
+            return `
+              <div class="rounded-xl border ${isActive ? 'border-[var(--primary)]' : 'border-[var(--border)]'} bg-[var(--background)] p-4 text-xs space-y-2">
+                <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-[var(--border)]">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background: ${l.color};"></span>
+                    <span class="text-sm font-semibold text-[var(--foreground)]">${escapeHtml(l.title)}</span>
+                  </div>
+                  <button type="button" data-select-layer="${key}" class="btn text-xs py-1 px-2.5 ${isActive ? 'btn-primary' : ''}">
+                    ${isActive ? 'Activa en caso' : 'Usar capa'}
+                  </button>
+                </div>
+                <p class="text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">Conflictos generales:</strong> ${escapeHtml(l.theme)}</p>
+                <p class="text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">Tejidos y órganos:</strong> ${escapeHtml(l.tissues)}</p>
+                <p class="text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">Síntomas CA (activa):</strong> ${escapeHtml(l.caSymptoms)}</p>
+                <p class="text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">Síntomas PCL (reparación):</strong> ${escapeHtml(l.pclSymptoms)}</p>
+                <p class="text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">Lateralidad:</strong> ${escapeHtml(l.lateralidad)}</p>
+              </div>
+            `;
+          }).join('');
+
+          layersGrid.querySelectorAll('[data-select-layer]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              state.hamer.layer = btn.getAttribute('data-select-layer');
+              saveState();
+              syncFormInputs();
+              renderHamerGuides();
+              renderDictionary();
+              renderFicha();
+              showToast(`Capa seleccionada: ${HAMER_LAYERS[state.hamer.layer].short}`);
+            });
+          });
+        }
+
+        const q = normalizeText(ui.dictSearch).trim();
+        const filtered = ANATOMY_DICTIONARY.filter(item => {
+          if (ui.dictLayer !== 'all' && item.layer !== ui.dictLayer) return false;
+          if (ui.dictSystem !== 'all' && item.system !== ui.dictSystem) return false;
+          if (q) {
+            const hay = normalizeText(`${item.region} ${item.system} ${item.tissue} ${item.keywords} ${item.symbolicMeaning} ${item.conflicts}`);
+            return hay.includes(q);
+          }
+          return true;
+        });
+
+        const countEl = document.getElementById('dict-count-label');
+        if (countEl) countEl.textContent = `${filtered.length} de ${ANATOMY_DICTIONARY.length} regiones`;
+
+        const tbody = document.getElementById('dict-tbody');
+        const empty = document.getElementById('dict-empty');
+        if (!tbody) return;
+
+        if (!filtered.length) {
+          tbody.innerHTML = '';
+          empty.classList.remove('hidden');
+          return;
+        }
+        empty.classList.add('hidden');
+
+        tbody.innerHTML = filtered.map(item => {
+          const l = HAMER_LAYERS[item.layer];
+          return `
+            <tr class="hover:bg-[var(--accent)]/40 transition-colors align-top">
+              <td class="py-3 px-3">
+                <div class="font-semibold text-[var(--foreground)]">${escapeHtml(item.region)}</div>
+                <div class="text-[var(--muted-foreground)] mt-0.5">${escapeHtml(item.system)}</div>
+              </td>
+              <td class="py-3 px-2">
+                <span class="tag mb-1" style="background: color-mix(in srgb, ${l.color} 15%, transparent); color: ${l.color};">${escapeHtml(l.short)}</span>
+                <div class="text-[var(--muted-foreground)] leading-snug">${escapeHtml(item.tissue)}</div>
+              </td>
+              <td class="py-3 px-2 max-w-[290px] space-y-1">
+                <div><strong class="text-[var(--foreground)]">Simbólico:</strong> <span class="text-[var(--muted-foreground)]">${escapeHtml(item.symbolicMeaning)}</span></div>
+                <div><strong class="text-[var(--foreground)]">Conflicto:</strong> <span class="text-[var(--muted-foreground)]">${escapeHtml(item.conflicts)}</span></div>
+              </td>
+              <td class="py-3 px-2 max-w-[250px] space-y-1">
+                <div><strong class="text-[var(--foreground)]">CA:</strong> <span class="text-[var(--muted-foreground)]">${escapeHtml(item.caSummary)}</span></div>
+                <div><strong class="text-[var(--foreground)]">PCL:</strong> <span class="text-[var(--muted-foreground)]">${escapeHtml(item.pclSummary)}</span></div>
+              </td>
+              <td class="py-3 px-3 text-right whitespace-nowrap">
+                <button type="button" class="btn text-xs py-1 px-2.5" data-dict-apply-row="${escapeHtml(item.id)}">Aplicar al caso</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        tbody.querySelectorAll('[data-dict-apply-row]').forEach(btn => {
+          btn.addEventListener('click', () => applyDictionaryEntry(btn.getAttribute('data-dict-apply-row'), true));
+        });
+      }
+
+      function getCategoryBadge(cat) {
+        const styles = {
+          nucleo: { label: 'Núcleo', color: 'var(--chart-2)' },
+          ancestro: { label: 'Ancestro', color: 'var(--chart-4)' },
+          aborto: { label: 'Aborto / No nac.', color: 'var(--chart-3)' },
+          evento: { label: 'Evento', color: 'var(--warning)' }
+        };
+        const s = styles[cat] || { label: cat, color: 'var(--muted-foreground)' };
+        return `<span class="tag" style="background: color-mix(in srgb, ${s.color} 15%, transparent); color: ${s.color};">${s.label}</span>`;
+      }
+
+      function renderClanTable() {
+        const tbody = document.getElementById('clan-tbody');
+        const empty = document.getElementById('clan-empty');
+        const filtered = state.clan.filter(m => ui.clanFilter === 'all' || m.category === ui.clanFilter);
+
+        if (!filtered.length) {
+          tbody.innerHTML = '';
+          empty.classList.remove('hidden');
+          return;
+        }
+        empty.classList.add('hidden');
+
+        tbody.innerHTML = filtered.map(mem => {
+          const bPD = parsePartialDate(mem.birth);
+          const dPD = parsePartialDate(mem.death);
+          const dAge = calcAge(bPD, dPD);
+          const evtStr = [
+            mem.eventDesc ? escapeHtml(mem.eventDesc) : '',
+            mem.eventDate ? `<span class="tabular-nums text-[var(--muted-foreground)]">${escapeHtml(formatPD(parsePartialDate(mem.eventDate)) || mem.eventDate)}</span>` : '',
+            mem.eventAge ? `<span class="tabular-nums font-medium">(${escapeHtml(mem.eventAge)} a.)</span>` : ''
+          ].filter(Boolean).join(' ');
+
+          return `
+            <tr class="hover:bg-[var(--accent)]/40 transition-colors">
+              <td class="py-2.5 px-3 font-medium text-[var(--foreground)]">${escapeHtml(mem.label)}</td>
+              <td class="py-2.5 px-2">${getCategoryBadge(mem.category)}</td>
+              <td class="py-2.5 px-2 tabular-nums text-[var(--muted-foreground)]">${escapeHtml(formatPD(bPD))}</td>
+              <td class="py-2.5 px-2 tabular-nums text-[var(--muted-foreground)]">${escapeHtml(formatPD(dPD))}${dAge !== null ? ` <span class="text-[var(--foreground)]">(${dAge}a)</span>` : ''}</td>
+              <td class="py-2.5 px-2">${evtStr || '<span class="text-[var(--muted-foreground)]">—</span>'}</td>
+              <td class="py-2.5 px-2 text-[var(--muted-foreground)] max-w-[240px]">${escapeHtml(mem.notes) || '—'}</td>
+              <td class="py-2.5 px-3 text-right whitespace-nowrap">
+                <button type="button" class="btn btn-ghost px-2 py-1 text-xs" data-edit-member="${escapeHtml(mem.id)}">Editar</button>
+                <button type="button" class="btn btn-ghost px-2 py-1 text-xs text-[var(--error)]" data-del-member="${escapeHtml(mem.id)}">Eliminar</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        tbody.querySelectorAll('[data-edit-member]').forEach(btn => {
+          btn.addEventListener('click', () => openMemberModal(btn.getAttribute('data-edit-member')));
+        });
+        tbody.querySelectorAll('[data-del-member]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-del-member');
+            state.clan = state.clan.filter(x => x.id !== id);
+            saveState();
+            renderAll();
+            showToast('Registro eliminado del clan');
+          });
+        });
+      }
+
+      function getKindColor(entry) {
+        if (entry.isConsultante && entry.kind === 'nacimiento') return 'var(--primary)';
+        const map = {
+          nacimiento: 'var(--chart-2)',
+          defuncion: 'var(--error)',
+          concepcion: 'var(--chart-4)',
+          aborto: 'var(--chart-3)',
+          evento: 'var(--warning)'
+        };
+        return map[entry.kind] || 'var(--muted-foreground)';
+      }
+
+      function renderMatrixAndCrossings() {
+        const allEntries = buildEntries();
+        const ageData = computeAgeMirrors();
+        const crossingsAll = computeCrossings(allEntries, ageData);
+
+        const visibleEntries = allEntries.filter(e => ui.kindFilter === 'all' || e.kind === ui.kindFilter);
+
+        // Column counts (all entries)
+        const colCounts = { 1: 0, 2: 0, 3: 0 };
+        allEntries.forEach(e => { colCounts[e.col] += 1; });
+        const totalEntries = allEntries.length;
+        [1, 2, 3].forEach(c => {
+          const pct = totalEntries ? Math.round((colCounts[c] / totalEntries) * 100) : 0;
+          const el = document.getElementById(`col-stat-${c}`);
+          if (el) el.textContent = `${colCounts[c]} (${pct}%)`;
+        });
+
+        // Badge count
+        const highCount = crossingsAll.filter(c => c.prio === 'alta').length;
+        const badgeRes = document.getElementById('badge-res-count');
+        badgeRes.textContent = `(${crossingsAll.length})`;
+
+        // KPIs
+        const kpiEl = document.getElementById('matrix-kpis');
+        const tol = Number(state.settings.tolerance);
+        const windowCoverage = Math.min(100, Math.round(((tol * 2 + 1) / 30) * 100));
+        kpiEl.innerHTML = `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+            <div class="text-xs text-[var(--muted-foreground)]">Fechas en matriz</div>
+            <div class="text-xl font-semibold tabular-nums mt-0.5">${totalEntries}</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Col 1:${colCounts[1]} · Col 2:${colCounts[2]} · Col 3:${colCounts[3]}</div>
+          </div>
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+            <div class="text-xs text-[var(--muted-foreground)]">Cruces (±${tol} días)</div>
+            <div class="text-xl font-semibold tabular-nums mt-0.5">${crossingsAll.length}</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Cobertura mensual: ~${windowCoverage}%</div>
+          </div>
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+            <div class="text-xs text-[var(--muted-foreground)]">Prioridad alta</div>
+            <div class="text-xl font-semibold tabular-nums mt-0.5" style="color: ${highCount ? 'var(--error)' : 'var(--foreground)'};">${highCount}</div>
+            <div class="text-xs text-[var(--muted-foreground)]">0–4 días + convergencia</div>
+          </div>
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+            <div class="text-xs text-[var(--muted-foreground)]">Edades espejo</div>
+            <div class="text-xl font-semibold tabular-nums mt-0.5" style="color: ${ageData.mirrors.length ? 'var(--warning)' : 'var(--foreground)'};">${ageData.mirrors.length}</div>
+            <div class="text-xs text-[var(--muted-foreground)]">${ageData.currentAge !== null ? `Edad actual: ${ageData.currentAge} a.` : 'Sin fecha nac.'}</div>
+          </div>
+        `;
+
+        // Statistical noise alert
+        const maxCol = [1, 2, 3].reduce((best, c) => colCounts[c] > colCounts[best] ? c : best, 1);
+        const maxShare = totalEntries ? Math.round((colCounts[maxCol] / totalEntries) * 100) : 0;
+        const noiseAlert = document.getElementById('noise-alert');
+        if (totalEntries >= 5 && (maxShare >= 50 || tol >= 10)) {
+          noiseAlert.classList.remove('hidden');
+          noiseAlert.style.background = 'color-mix(in srgb, var(--warning) 10%, transparent)';
+          noiseAlert.style.borderColor = 'color-mix(in srgb, var(--warning) 38%, transparent)';
+          noiseAlert.innerHTML = `
+            <span class="shrink-0 mt-0.5" style="color: var(--warning);">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </span>
+            <div class="leading-relaxed">
+              <strong class="text-[var(--foreground)]">Control de ruido estadístico:</strong>
+              ${maxShare >= 50 ? `la <strong>Columna ${maxCol}</strong> concentra el <strong>${maxShare}%</strong> del clan (${colCounts[maxCol]}/${totalEntries} fechas). ` : ''}
+              Con una tolerancia de <strong>±${tol} días</strong> (~${windowCoverage}% de cada mes), aumenta la probabilidad de coincidencias por azar. Prioriza los cruces de <strong>0–4 días</strong>, <strong>edades espejo</strong> y <strong>convergencia anatómica/temática</strong>.
+            </div>
+          `;
+        } else {
+          noiseAlert.classList.add('hidden');
+        }
+
+        // Determine resonant ids when an entry is selected
+        let selectedEntry = allEntries.find(e => e.id === ui.selectedEntryId) || null;
+        if (ui.selectedEntryId && !selectedEntry) ui.selectedEntryId = null;
+
+        const resonantMap = new Map();
+        if (selectedEntry) {
+          crossingsAll.forEach(cr => {
+            if (cr.a.id === selectedEntry.id) resonantMap.set(cr.b.id, cr);
+            if (cr.b.id === selectedEntry.id) resonantMap.set(cr.a.id, cr);
+          });
+        }
+
+        // Render 3x4 Grid
+        const gridEl = document.getElementById('matrix-3x4');
+        gridEl.innerHTML = GRID_MONTHS.map(monthNum => {
+          const col = getColumn(monthNum);
+          const monthEntries = visibleEntries
+            .filter(e => e.pd.m === monthNum)
+            .sort((a, b) => (a.pd.d || 99) - (b.pd.d || 99));
+
+          const pillsHtml = monthEntries.length
+            ? monthEntries.map(e => {
+                const color = getKindColor(e);
+                let stateClass = '';
+                if (selectedEntry) {
+                  if (e.id === selectedEntry.id) stateClass = 'is-selected';
+                  else if (resonantMap.has(e.id)) stateClass = 'is-resonant';
+                  else stateClass = 'is-dimmed';
+                }
+                const deltaTag = selectedEntry && resonantMap.has(e.id) && resonantMap.get(e.id).delta !== null
+                  ? `<span class="ml-auto font-semibold tabular-nums" style="color: var(--warning);">Δ${resonantMap.get(e.id).delta}d</span>`
+                  : '';
+
+                return `
+                  <button type="button" data-entry-id="${escapeHtml(e.id)}"
+                    class="entry-pill ${stateClass} w-full text-left rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 flex items-center gap-2 text-xs">
+                    <span class="w-2 h-2 rounded-full shrink-0" style="background: ${color};"></span>
+                    <div class="min-w-0 flex-1">
+                      <div class="font-medium text-[var(--foreground)] truncate">${escapeHtml(e.label)}</div>
+                      <div class="text-[var(--muted-foreground)] tabular-nums truncate">${escapeHtml(formatShortPD(e.pd))} · ${escapeHtml(e.roleLabel)}</div>
+                    </div>
+                    ${deltaTag}
+                  </button>
+                `;
+              }).join('')
+            : `<div class="text-xs text-[var(--placeholder)] italic py-2">Sin registros</div>`;
+
+          return `
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3 flex flex-col gap-2 min-h-[116px]">
+              <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-[var(--border)]">
+                <span class="text-xs font-semibold text-[var(--foreground)] tabular-nums">${monthNum} · ${MONTHS_ES[monthNum - 1]}</span>
+                <span class="text-xs text-[var(--muted-foreground)] md:hidden">Col ${col}</span>
+                ${monthEntries.length ? `<span class="text-xs text-[var(--muted-foreground)] tabular-nums">${monthEntries.length}</span>` : ''}
+              </div>
+              <div class="flex flex-col gap-1.5">${pillsHtml}</div>
+            </div>
+          `;
+        }).join('');
+
+        gridEl.querySelectorAll('[data-entry-id]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-entry-id');
+            ui.selectedEntryId = ui.selectedEntryId === id ? null : id;
+            renderMatrixAndCrossings();
+          });
+        });
+
+        // Selection Detail Panel
+        const selHint = document.getElementById('selection-hint');
+        const selPanel = document.getElementById('selected-detail');
+        if (selectedEntry) {
+          selHint.innerHTML = `<span>Resaltando resonancias de <strong>${escapeHtml(selectedEntry.label)}</strong></span> <button id="btn-clear-sel" type="button" class="text-[var(--link)] hover:underline cursor-pointer">Limpiar</button>`;
+          document.getElementById('btn-clear-sel').addEventListener('click', () => {
+            ui.selectedEntryId = null;
+            renderMatrixAndCrossings();
+          });
+
+          const list = Array.from(resonantMap.values()).sort((a, b) => (a.delta ?? 99) - (b.delta ?? 99));
+          selPanel.classList.remove('hidden');
+          selPanel.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-sm font-semibold">${escapeHtml(selectedEntry.label)} <span class="text-xs font-normal text-[var(--muted-foreground)] tabular-nums">· ${escapeHtml(formatPD(selectedEntry.pd))} · Columna ${selectedEntry.col} · ${escapeHtml(selectedEntry.roleLabel)}</span></div>
+              <button id="btn-close-sel-panel" type="button" class="btn btn-ghost px-2 py-1 text-xs">Cerrar</button>
+            </div>
+            ${selectedEntry.notes ? `<p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(selectedEntry.notes)}</p>` : ''}
+            <div class="text-xs font-medium text-[var(--foreground)] pt-1">Resonancias detectadas (${list.length}):</div>
+            ${list.length ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${list.map(cr => {
+              const other = cr.a.id === selectedEntry.id ? cr.b : cr.a;
+              return `<div class="rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-xs flex items-start justify-between gap-2">
+                <div>
+                  <div class="font-medium">${escapeHtml(other.label)} <span class="text-[var(--muted-foreground)] tabular-nums">(${escapeHtml(formatShortPD(other.pd))})</span></div>
+                  <div class="text-[var(--muted-foreground)]">${escapeHtml(cr.reading)} ${cr.note ? '· ' + escapeHtml(cr.note) : ''}</div>
+                </div>
+                <span class="font-semibold tabular-nums shrink-0">${cr.delta !== null ? `Δ${cr.delta}d` : '—'}</span>
+              </div>`;
+            }).join('')}</div>` : `<p class="text-xs text-[var(--muted-foreground)]">Sin cruces dentro de ±${tol} días en la Columna ${selectedEntry.col}.</p>`}
+          `;
+          document.getElementById('btn-close-sel-panel').addEventListener('click', () => {
+            ui.selectedEntryId = null;
+            renderMatrixAndCrossings();
+          });
+        } else {
+          selHint.innerHTML = '<span>Haz clic en cualquier ficha de la tabla para resaltar sus resonancias.</span>';
+          selPanel.classList.add('hidden');
+        }
+
+        // Age Mirrors Banner
+        const amBlock = document.getElementById('age-mirrors-block');
+        if (ageData.mirrors.length) {
+          amBlock.classList.remove('hidden');
+          amBlock.innerHTML = `
+            <div class="font-semibold text-[var(--foreground)]">Edades espejo detectadas (${ageData.mirrors.length})</div>
+            <ul class="space-y-1 text-[var(--muted-foreground)]">
+              ${ageData.mirrors.map(m => `<li>• <strong class="text-[var(--foreground)]">${escapeHtml(m.desc)}</strong> (${escapeHtml(m.type)})${m.sameSide ? ' · <span style="color: var(--error); font-weight: 500;">coincide con el lado/zona del síntoma</span>' : ''}</li>`).join('')}
+            </ul>
+          `;
+        } else {
+          amBlock.classList.add('hidden');
+        }
+
+        // Crossings Table
+        const filteredCross = crossingsAll.filter(cr => {
+          if (state.settings.onlyConsultante && !(cr.a.isConsultante || cr.b.isConsultante)) return false;
+          if (ui.prioFilter !== 'all' && cr.prio !== ui.prioFilter) return false;
+          return true;
+        });
+
+        const tbody = document.getElementById('crossings-tbody');
+        const empty = document.getElementById('crossings-empty');
+        if (!filteredCross.length) {
+          tbody.innerHTML = '';
+          empty.classList.remove('hidden');
+        } else {
+          empty.classList.add('hidden');
+          tbody.innerHTML = filteredCross.map(cr => {
+            const pStyle = cr.prio === 'alta'
+              ? 'background: color-mix(in srgb, var(--error) 15%, transparent); color: var(--error);'
+              : cr.prio === 'media'
+                ? 'background: color-mix(in srgb, var(--warning) 16%, transparent); color: var(--warning);'
+                : 'background: color-mix(in srgb, var(--muted-foreground) 14%, transparent); color: var(--muted-foreground);';
+            const pText = cr.prio === 'alta' ? 'Alta' : cr.prio === 'media' ? 'Media' : 'Baja';
+            return `
+              <tr class="hover:bg-[var(--accent)]/40 transition-colors">
+                <td class="py-2.5 px-3"><span class="tag" style="${pStyle}">${pText}</span></td>
+                <td class="py-2.5 px-2">
+                  <div class="font-medium text-[var(--foreground)]">${escapeHtml(cr.a.label)} ↔ ${escapeHtml(cr.b.label)}</div>
+                  <div class="text-[var(--muted-foreground)] tabular-nums">${escapeHtml(formatShortPD(cr.a.pd))} (${escapeHtml(cr.a.roleLabel)}) · ${escapeHtml(formatShortPD(cr.b.pd))} (${escapeHtml(cr.b.roleLabel)})</div>
+                </td>
+                <td class="py-2.5 px-2 tabular-nums text-[var(--muted-foreground)]">Col ${cr.col}</td>
+                <td class="py-2.5 px-2 tabular-nums font-semibold">${cr.delta !== null ? `${cr.delta} d` : '—'}</td>
+                <td class="py-2.5 px-2 font-medium text-[var(--foreground)]">${escapeHtml(cr.reading)}</td>
+                <td class="py-2.5 px-3 text-[var(--muted-foreground)]">${escapeHtml(cr.note)}</td>
+              </tr>
+            `;
+          }).join('');
+        }
+      }
+
+      function renderFicha() {
+        const m = state.meta;
+        const h = state.hamer;
+        const dobPD = parsePartialDate(m.dob);
+        const refPD = parsePartialDate(m.consultDate);
+        const age = calcAge(dobPD, refPD);
+        const allEntries = buildEntries();
+        const ageData = computeAgeMirrors();
+        const crossings = computeCrossings(allEntries, ageData);
+
+        document.getElementById('ficha-title').textContent = m.alias.trim() || 'Consultante (sin alias)';
+        document.getElementById('ficha-subtitle').textContent = [
+          m.sex === 'mujer' ? 'Mujer' : 'Hombre',
+          age !== null ? `${age} años` : null,
+          `Nac. ${formatPD(dobPD)}`,
+          `Lateralidad: ${m.laterality}`,
+          `Consulta: ${formatPD(refPD)}`
+        ].filter(Boolean).join(' · ');
+
+        document.getElementById('ficha-badges').innerHTML = [
+          h.layer ? `<span class="tag" style="background: color-mix(in srgb, var(--chart-3) 14%, transparent); color: var(--chart-3);">${escapeHtml(getLayerLabel(h.layer).split(' · ')[0])}</span>` : '',
+          `<span class="tag" style="background: color-mix(in srgb, var(--primary) 14%, transparent); color: var(--primary);">Lado ${escapeHtml(h.side)}</span>`,
+          `<span class="tag tabular-nums" style="background: color-mix(in srgb, var(--warning) 14%, transparent); color: var(--warning);">±${state.settings.tolerance} días</span>`
+        ].filter(Boolean).join('');
+
+        document.getElementById('ficha-clinical').innerHTML = `
+          <div><strong class="text-[var(--foreground)]">Síntoma:</strong> ${escapeHtml(m.symptom) || '—'}</div>
+          <div><strong class="text-[var(--foreground)]">Diagnóstico / tejido:</strong> ${escapeHtml(m.diagnosis) || '—'}</div>
+          <div><strong class="text-[var(--foreground)]">Inicio:</strong> <span class="tabular-nums">${escapeHtml(m.symptomDate) || '—'}</span></div>
+          <div><strong class="text-[var(--foreground)]">Seguimiento médico:</strong> ${escapeHtml(m.medicalCare) || '—'}</div>
+          ${m.recentContext ? `<div><strong class="text-[var(--foreground)]">Contexto reciente:</strong> ${escapeHtml(m.recentContext)}</div>` : ''}
+          ${m.proyectoSentido ? `<div><strong class="text-[var(--foreground)]">Proyecto Sentido:</strong> ${escapeHtml(m.proyectoSentido)}</div>` : ''}
+        `;
+
+        document.getElementById('ficha-hamer').innerHTML = `
+          <div><strong class="text-[var(--foreground)]">Capa embrionaria:</strong> ${escapeHtml(getLayerLabel(h.layer))}</div>
+          <div><strong class="text-[var(--foreground)]">Lateralidad:</strong> ${getLateralityReading()}</div>
+          <div><strong class="text-[var(--foreground)]">Fase:</strong> ${escapeHtml(getPhaseLabel(h.phase))}</div>
+          <div><strong class="text-[var(--foreground)]">Región / significado:</strong> ${escapeHtml(h.region) || '—'}</div>
+          ${h.conflicts ? `<div><strong class="text-[var(--foreground)]">Conflictos / rail:</strong> ${escapeHtml(h.conflicts)}</div>` : ''}
+        `;
+
+        document.getElementById('ficha-tol-note').textContent = `Regla: misma columna 3×4 · ±${state.settings.tolerance} días${state.settings.cyclic ? ' (cíclico)' : ''}`;
+
+        // Mini 3x4 summary by column
+        const mini = document.getElementById('ficha-matrix-mini');
+        mini.innerHTML = [1, 2, 3].map(col => {
+          const months = [col, col + 3, col + 6, col + 9];
+          const rows = months.map(mo => {
+            const list = allEntries.filter(e => e.pd.m === mo).sort((a, b) => (a.pd.d || 99) - (b.pd.d || 99));
+            const items = list.length
+              ? list.map(e => `<div class="truncate">• ${escapeHtml(e.label)} <span class="text-[var(--muted-foreground)] print-muted tabular-nums">(${escapeHtml(formatShortPD(e.pd))}, ${escapeHtml(e.roleLabel)})</span></div>`).join('')
+              : `<div class="text-[var(--placeholder)]">—</div>`;
+            return `<div class="py-1 border-b border-[var(--border)] last:border-b-0">
+              <div class="font-semibold text-[var(--foreground)] tabular-nums">${mo} · ${MONTHS_ES[mo - 1]}</div>
+              <div class="space-y-0.5 pl-1">${items}</div>
+            </div>`;
+          }).join('');
+          return `<div class="rounded-lg border border-[var(--border)] bg-[var(--background)] print-surface p-2.5 text-xs">
+            <div class="font-semibold pb-1 mb-1 border-b border-[var(--border)] text-[var(--primary)]">Columna ${col} (${months.join('-')})</div>
+            ${rows}
+          </div>`;
+        }).join('');
+
+        // Top Crossings in Ficha
+        const top = crossings.filter(c => c.prio === 'alta' || c.prio === 'media').slice(0, 6);
+        const topEl = document.getElementById('ficha-top-crossings');
+        topEl.innerHTML = top.length
+          ? `<div class="font-medium pt-1">Cruces prioritarios:</div>` + top.map(c =>
+              `<div class="text-[var(--muted-foreground)] print-muted">• <strong class="text-[var(--foreground)]">${escapeHtml(c.a.label)} ↔ ${escapeHtml(c.b.label)}</strong> (Col ${c.col}${c.delta !== null ? `, Δ${c.delta}d` : ''}) — ${escapeHtml(c.reading)}${c.note ? ` · ${escapeHtml(c.note)}` : ''}</div>`
+            ).join('')
+          : `<div class="text-[var(--muted-foreground)]">Sin cruces prioritarios con los parámetros actuales.</div>`;
+
+        // Tools cards
+        const toolsEl = document.getElementById('tools-container');
+        toolsEl.innerHTML = state.ficha.tools.map((tool, idx) => `
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] print-surface p-3 space-y-2">
+            <label class="flex items-center gap-2 text-xs font-semibold cursor-pointer">
+              <input type="checkbox" data-tool-check="${idx}" ${tool.checked ? 'checked' : ''} class="accent-[var(--primary)]" />
+              <span>${escapeHtml(tool.name)}</span>
+            </label>
+            <textarea rows="2" data-tool-note="${idx}" class="field-input text-xs" placeholder="Detalle, enfoque o guion breve para esta herramienta...">${escapeHtml(tool.notes)}</textarea>
+          </div>
+        `).join('');
+
+        toolsEl.querySelectorAll('[data-tool-check]').forEach(cb => {
+          cb.addEventListener('change', () => {
+            const idx = Number(cb.getAttribute('data-tool-check'));
+            state.ficha.tools[idx].checked = cb.checked;
+            saveState();
+          });
+        });
+        toolsEl.querySelectorAll('[data-tool-note]').forEach(ta => {
+          ta.addEventListener('input', () => {
+            const idx = Number(ta.getAttribute('data-tool-note'));
+            state.ficha.tools[idx].notes = ta.value;
+            saveState();
+          });
+        });
+      }
+
+      // ---- Auto-generate Draft Synthesis ----
+      function autogenFichaDraft() {
+        const allEntries = buildEntries();
+        const ageData = computeAgeMirrors();
+        const crossings = computeCrossings(allEntries, ageData);
+        const highs = crossings.filter(c => c.prio === 'alta');
+        const mediums = crossings.filter(c => c.prio === 'media');
+        const m = state.meta;
+        const h = state.hamer;
+
+        const layerShort = h.layer ? getLayerLabel(h.layer).split(' · ')[0] : 'por definir';
+        const topLines = highs.slice(0, 3).map(c => `${c.a.label} ↔ ${c.b.label} (${c.reading}, Δ${c.delta ?? '?'}d${c.note ? '; ' + c.note : ''})`);
+        const mirrorLine = ageData.mirrors.length ? `Edad espejo detectada: ${ageData.mirrors.map(x => x.desc).join('; ')}.` : '';
+
+        state.ficha.prehyp = [
+          `Síntoma "${m.symptom || 'por definir'}" (${m.diagnosis || 'tejido por precisar'}), leído desde ${layerShort} · lado ${h.side} · ${getPhaseLabel(h.phase)}.`,
+          topLines.length ? `Convergencias principales en la Matriz 3×4 (±${state.settings.tolerance} d): ${topLines.join(' | ')}.` : 'Sin convergencias de prioridad alta aún; explorar contexto actual y ampliar genograma en sesión.',
+          mirrorLine,
+          m.proyectoSentido ? `Contexto de Proyecto Sentido: ${m.proyectoSentido}` : ''
+        ].filter(Boolean).join(' ');
+
+        const alts = [
+          `1. Factor puramente actual / estrés o biomecánica cotidiana sin carga transgeneracional dominante.`
+        ];
+        if (h.side === 'derecho' || h.side === 'izquierdo') {
+          alts.push(`2. Revisar el otro vínculo del eje de lateralidad (pareja/iguales vs. padre/madre) para no sesgar la lectura hacia una sola figura.`);
+        }
+        if (mediums.length) {
+          alts.push(`3. Explorar cruce secundario: ${mediums[0].a.label} ↔ ${mediums[0].b.label} (${mediums[0].reading}).`);
+        }
+        state.ficha.alt = alts.join('\n');
+
+        const qs = [
+          `1. ¿Qué ocurrió exactamente poco antes de "${m.symptomDate || 'el inicio del síntoma'}" y qué pensamiento aparece cuando se intensifica o al descansar?`
+        ];
+        if (highs.length) {
+          const other = highs[0].a.isConsultante ? highs[0].b : highs[0].a;
+          qs.push(`2. ¿Qué historia, emoción o dificultad conoces sobre ${other.label}?`);
+        }
+        if (ageData.mirrors.length) {
+          qs.push(`3. ¿Sabes cómo se vivió en la familia el momento en que ${ageData.mirrors[0].desc}?`);
+        }
+        qs.push(`4. ¿Qué sentirías si pudieras soltar o delegar hoy esa carga sin que nadie salga perjudicado?`);
+        state.ficha.questions = qs.join('\n');
+
+        if (!state.ficha.objective.trim()) {
+          state.ficha.objective = 'Desactivar la asociación de alerta/control vinculada al síntoma, diferenciar la historia del clan del presente y facilitar un recurso interno de seguridad y alivio.';
+        }
+
+        saveState();
+        syncFormInputs();
+        showToast('Borrador actualizado desde los datos del caso');
+      }
+
+      // ---- Copy Plain Text Summary ----
+      function copyFichaText() {
+        const lines = [
+          `FICHA DE PRE-CONSULTA — ${state.meta.alias || 'Consultante'}`,
+          `Fecha consulta: ${formatPD(parsePartialDate(state.meta.consultDate))} | Nac.: ${formatPD(parsePartialDate(state.meta.dob))} | Lateralidad: ${state.meta.laterality}`,
+          `Síntoma: ${state.meta.symptom || '—'} | Diagnóstico: ${state.meta.diagnosis || '—'} | Inicio: ${state.meta.symptomDate || '—'}`,
+          `NMG/Hamer: ${getLayerLabel(state.hamer.layer)} | Lado ${state.hamer.side} | ${getPhaseLabel(state.hamer.phase)}`,
+          '',
+          `PREHIPÓTESIS:\n${state.ficha.prehyp || '—'}`,
+          '',
+          `HIPÓTESIS ALTERNATIVAS:\n${state.ficha.alt || '—'}`,
+          '',
+          `PREGUNTAS DE VALIDACIÓN:\n${state.ficha.questions || '—'}`,
+          '',
+          `OBJETIVO DE INTERVENCIÓN:\n${state.ficha.objective || '—'}`,
+          '',
+          `HERRAMIENTAS:`,
+          ...state.ficha.tools.filter(t => t.checked).map(t => `• ${t.name}${t.notes ? ': ' + t.notes : ''}`)
+        ];
+        const text = lines.join('\n');
+        navigator.clipboard?.writeText(text).then(() => {
+          showToast('Ficha copiada al portapapeles');
+        }).catch(() => {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('Ficha copiada al portapapeles');
+        });
+      }
+
+      // ---- CSV Parser & Template ----
+      const CSV_HEADERS = [
+        'alias','sexo','fecha_nacimiento','lateralidad','sintoma','diagnostico','inicio_sintoma',
+        'tratamiento_medico','contexto_reciente','proyecto_sentido',
+        'padre_nac','padre_def','padre_notas','madre_nac','madre_def','madre_notas',
+        'pareja_nac','pareja_notas','hermanos','abortos','otros_fallecidos'
+      ];
+
+      function downloadCsvTemplate() {
+        const example = [
+          'C.P.', 'mujer', '1990-05-12', 'diestra', 'Dolor cervical crónico', 'Contractura muscular',
+          '2026-03', 'Fisioterapia', 'Cambio de puesto reciente', 'Madre vivió mudanza en gestación',
+          '1960-08-14', '', 'Comerciante', '1963-02-19', '', 'Docente',
+          '1988-11-03', 'Relación desde 2019',
+          'Hermano mayor|1986-05-10||Ingeniero;Hermana menor|1994-02-18||',
+          'Aborto antes de consultante|1989-02-01||Pérdida 1er trimestre',
+          'Abuelo paterno|1931-05-08|2000-11-05|Falleció a los 69 años'
+        ];
+        const csvCell = v => `"${String(v).replace(/"/g, '""')}"`;
+        const content = CSV_HEADERS.join(',') + '\n' + example.map(csvCell).join(',') + '\n';
+        downloadBlob(content, 'plantilla_google_forms_matriz_3x4.csv', 'text/csv;charset=utf-8;');
+        showToast('Plantilla CSV descargada');
+      }
+
+      function parseCsvRows(text) {
+        const rows = [];
+        let row = [], cell = '', inQuotes = false;
+        for (let i = 0; i < text.length; i++) {
+          const ch = text[i];
+          const next = text[i + 1];
+          if (inQuotes) {
+            if (ch === '"' && next === '"') { cell += '"'; i++; }
+            else if (ch === '"') inQuotes = false;
+            else cell += ch;
+          } else {
+            if (ch === '"') inQuotes = true;
+            else if (ch === ',') { row.push(cell.trim()); cell = ''; }
+            else if (ch === '\n' || ch === '\r') {
+              if (ch === '\r' && next === '\n') i++;
+              row.push(cell.trim());
+              if (row.some(c => c !== '')) rows.push(row);
+              row = []; cell = '';
+            } else cell += ch;
+          }
+        }
+        row.push(cell.trim());
+        if (row.some(c => c !== '')) rows.push(row);
+        return rows;
+      }
+
+      function importFromCsv(rawText) {
+        const errEl = document.getElementById('import-error');
+        errEl.classList.add('hidden');
+        const rows = parseCsvRows(rawText);
+        if (rows.length < 2) {
+          errEl.textContent = 'Necesitas al menos 2 líneas: la fila de encabezados y una fila con datos del paciente.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        const headers = rows[0].map(h => h.toLowerCase().trim());
+        const vals = rows[1];
+        const get = (key) => {
+          const idx = headers.findIndex(h => h === key || h.includes(key));
+          return idx >= 0 ? (vals[idx] || '').trim() : '';
+        };
+
+        const next = createBlankCase();
+        next.meta.alias = get('alias') || 'Importado';
+        const sx = get('sexo').toLowerCase();
+        next.meta.sex = sx.includes('hom') || sx === 'm' ? 'hombre' : 'mujer';
+        next.meta.dob = get('fecha_nacimiento') || get('nacimiento');
+        const lat = get('lateralidad').toLowerCase();
+        next.meta.laterality = lat.includes('zurd') ? 'zurda' : (lat.includes('amb') ? 'ambigua' : 'diestra');
+        next.meta.conception = estimateConception(next.meta.dob);
+        next.meta.symptom = get('sintoma');
+        next.meta.diagnosis = get('diagnostico');
+        next.meta.symptomDate = get('inicio_sintoma');
+        next.meta.medicalCare = get('tratamiento_medico');
+        next.meta.recentContext = get('contexto_reciente');
+        next.meta.proyectoSentido = get('proyecto_sentido');
+
+        const clan = [];
+        if (get('padre_nac') || get('padre_def') || get('padre_notas')) {
+          clan.push({ id: uid(), label: 'Padre', category: 'nucleo', birth: get('padre_nac'), death: get('padre_def'), eventDesc: '', eventAge: '', eventDate: '', notes: get('padre_notas') });
+        }
+        if (get('madre_nac') || get('madre_def') || get('madre_notas')) {
+          clan.push({ id: uid(), label: 'Madre', category: 'nucleo', birth: get('madre_nac'), death: get('madre_def'), eventDesc: '', eventAge: '', eventDate: '', notes: get('madre_notas') });
+        }
+        if (get('pareja_nac') || get('pareja_notas')) {
+          clan.push({ id: uid(), label: 'Pareja', category: 'nucleo', birth: get('pareja_nac'), death: '', eventDesc: '', eventAge: '', eventDate: '', notes: get('pareja_notas') });
+        }
+        const parseMulti = (field, defaultCat, defaultLabel) => {
+          const raw = get(field);
+          if (!raw) return;
+          raw.split(';').map(s => s.trim()).filter(Boolean).forEach((item, idx) => {
+            const parts = item.split('|').map(p => p.trim());
+            clan.push({
+              id: uid(),
+              label: parts[0] || `${defaultLabel} ${idx + 1}`,
+              category: defaultCat,
+              birth: defaultCat === 'aborto' ? (parts[1] || '') : (parts[1] || ''),
+              death: defaultCat === 'aborto' ? (parts[2] || '') : (parts[2] || ''),
+              eventDesc: '',
+              eventAge: '',
+              eventDate: '',
+              notes: parts[3] || ''
+            });
+          });
+        };
+        parseMulti('hermanos', 'nucleo', 'Hermano/a');
+        parseMulti('abortos', 'aborto', 'Aborto / No nacido');
+        parseMulti('otros_fallecidos', 'ancestro', 'Miembro clan');
+
+        next.clan = clan;
+        state = next;
+        ui.selectedEntryId = null;
+        saveState();
+        closeModal('modal-import');
+        switchTab('matriz');
+        renderAll();
+        showToast('Caso importado y Tabla 3×4 calculada');
+      }
+
+      function downloadBlob(content, filename, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 500);
+      }
+
+      // ---- Tab Switching & Modals ----
+      function switchTab(tab) {
+        ui.activeTab = tab;
+        document.querySelectorAll('[data-tab]').forEach(btn => {
+          btn.setAttribute('aria-selected', btn.getAttribute('data-tab') === tab ? 'true' : 'false');
+        });
+        ['caso', 'clan', 'matriz', 'ficha', 'diccionario'].forEach(id => {
+          document.getElementById(`tab-panel-${id}`).classList.toggle('hidden', id !== tab);
+        });
+        if (tab === 'ficha') renderFicha();
+        if (tab === 'matriz') renderMatrixAndCrossings();
+        if (tab === 'diccionario') renderDictionary();
+      }
+
+      function openMemberModal(editId, presetCategory) {
+        const modal = document.getElementById('modal-member');
+        const title = document.getElementById('modal-member-title');
+        document.getElementById('form-member').reset();
+        document.getElementById('m-id').value = '';
+
+        if (editId) {
+          const mem = state.clan.find(x => x.id === editId);
+          if (!mem) return;
+          title.textContent = `Editar: ${mem.label}`;
+          document.getElementById('m-id').value = mem.id;
+          document.getElementById('m-label').value = mem.label || '';
+          document.getElementById('m-category').value = mem.category || 'nucleo';
+          document.getElementById('m-birth').value = mem.birth || '';
+          document.getElementById('m-death').value = mem.death || '';
+          document.getElementById('m-event-desc').value = mem.eventDesc || '';
+          document.getElementById('m-event-age').value = mem.eventAge || '';
+          document.getElementById('m-event-date').value = mem.eventDate || '';
+          document.getElementById('m-notes').value = mem.notes || '';
+        } else {
+          title.textContent = presetCategory === 'aborto' ? 'Agregar aborto / hijo no nacido' : 'Agregar familiar o evento';
+          document.getElementById('m-category').value = presetCategory || 'nucleo';
+          if (presetCategory === 'aborto') {
+            document.getElementById('m-label').value = 'Aborto / no nacido';
+          }
+        }
+        modal.classList.remove('hidden');
+        setTimeout(() => document.getElementById('m-label').focus(), 40);
+      }
+
+      function closeModal(id) {
+        document.getElementById(id).classList.add('hidden');
+      }
+
+      // ---- Wire Events ----
+      function bindInputs() {
+        const metaMap = {
+          'c-alias': 'alias',
+          'c-sex': 'sex',
+          'c-dob': 'dob',
+          'c-consult-date': 'consultDate',
+          'c-laterality': 'laterality',
+          'c-conception': 'conception',
+          'c-proyecto-sentido': 'proyectoSentido',
+          'c-symptom': 'symptom',
+          'c-diagnosis': 'diagnosis',
+          'c-symptom-date': 'symptomDate',
+          'c-medical-care': 'medicalCare',
+          'c-recent-context': 'recentContext'
+        };
+        Object.entries(metaMap).forEach(([id, key]) => {
+          const el = document.getElementById(id);
+          const ev = el.tagName === 'SELECT' || el.type === 'date' ? 'change' : 'input';
+          el.addEventListener(ev, () => {
+            state.meta[key] = el.value;
+            if (key === 'dob' && !state.meta.conceptionManual) {
+              state.meta.conception = estimateConception(el.value);
+              document.getElementById('c-conception').value = state.meta.conception;
+            }
+            if (key === 'conception') state.meta.conceptionManual = !!el.value;
+            saveState();
+            renderHeaderChip();
+            renderHamerGuides();
+            if (key === 'symptom' || key === 'diagnosis') renderSymptomSuggestions();
+            const age = calcAge(parsePartialDate(state.meta.dob), parsePartialDate(state.meta.consultDate));
+            document.getElementById('computed-age-badge').textContent = age !== null ? `${age} años` : 'Edad —';
+            if (ui.activeTab === 'matriz') renderMatrixAndCrossings();
+            if (ui.activeTab === 'ficha') renderFicha();
+          });
+        });
+
+        const hamerMap = {
+          'h-layer': 'layer',
+          'h-side': 'side',
+          'h-phase': 'phase',
+          'h-region': 'region',
+          'h-conflicts': 'conflicts'
+        };
+        Object.entries(hamerMap).forEach(([id, key]) => {
+          const el = document.getElementById(id);
+          const ev = el.tagName === 'SELECT' ? 'change' : 'input';
+          el.addEventListener(ev, () => {
+            state.hamer[key] = el.value;
+            saveState();
+            renderHamerGuides();
+            if (ui.activeTab === 'matriz') renderMatrixAndCrossings();
+            if (ui.activeTab === 'ficha') renderFicha();
+          });
+        });
+
+        const fichaMap = {
+          'f-prehyp': 'prehyp',
+          'f-alt': 'alt',
+          'f-questions': 'questions',
+          'f-objective': 'objective'
+        };
+        Object.entries(fichaMap).forEach(([id, key]) => {
+          const el = document.getElementById(id);
+          el.addEventListener('input', () => {
+            state.ficha[key] = el.value;
+            saveState();
+          });
+        });
+
+        // Matrix controls
+        document.getElementById('ctrl-tolerance').addEventListener('input', (e) => {
+          state.settings.tolerance = Number(e.target.value);
+          document.getElementById('readout-tolerance').textContent = `±${state.settings.tolerance} días`;
+          saveState();
+          renderMatrixAndCrossings();
+        });
+        document.getElementById('ctrl-only-consultante').addEventListener('change', (e) => {
+          state.settings.onlyConsultante = e.target.checked;
+          saveState();
+          renderMatrixAndCrossings();
+        });
+        document.getElementById('ctrl-cyclic').addEventListener('change', (e) => {
+          state.settings.cyclic = e.target.checked;
+          saveState();
+          renderMatrixAndCrossings();
+        });
+
+        // Tabs
+        document.querySelectorAll('[data-tab]').forEach(btn => {
+          btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+        });
+        document.querySelectorAll('[data-goto]').forEach(btn => {
+          btn.addEventListener('click', () => switchTab(btn.getAttribute('data-goto')));
+        });
+
+        // Filters
+        document.querySelectorAll('[data-clan-filter]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            ui.clanFilter = btn.getAttribute('data-clan-filter');
+            document.querySelectorAll('[data-clan-filter]').forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+            renderClanTable();
+          });
+        });
+        document.querySelectorAll('[data-kind-filter]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            ui.kindFilter = btn.getAttribute('data-kind-filter');
+            document.querySelectorAll('[data-kind-filter]').forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+            renderMatrixAndCrossings();
+          });
+        });
+        document.querySelectorAll('[data-prio-filter]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            ui.prioFilter = btn.getAttribute('data-prio-filter');
+            document.querySelectorAll('[data-prio-filter]').forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+            renderMatrixAndCrossings();
+          });
+        });
+
+        // Member modal
+        document.getElementById('btn-add-member').addEventListener('click', () => openMemberModal(null, 'nucleo'));
+        document.getElementById('btn-add-aborto').addEventListener('click', () => openMemberModal(null, 'aborto'));
+        document.getElementById('btn-close-member').addEventListener('click', () => closeModal('modal-member'));
+        document.getElementById('btn-cancel-member').addEventListener('click', () => closeModal('modal-member'));
+        document.getElementById('form-member').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const id = document.getElementById('m-id').value;
+          const record = {
+            id: id || uid(),
+            label: document.getElementById('m-label').value.trim(),
+            category: document.getElementById('m-category').value,
+            birth: document.getElementById('m-birth').value.trim(),
+            death: document.getElementById('m-death').value.trim(),
+            eventDesc: document.getElementById('m-event-desc').value.trim(),
+            eventAge: document.getElementById('m-event-age').value.trim(),
+            eventDate: document.getElementById('m-event-date').value.trim(),
+            notes: document.getElementById('m-notes').value.trim()
+          };
+          if (id) {
+            const idx = state.clan.findIndex(x => x.id === id);
+            if (idx >= 0) state.clan[idx] = record;
+          } else {
+            state.clan.push(record);
+          }
+          saveState();
+          closeModal('modal-member');
+          renderAll();
+          showToast(id ? 'Registro actualizado' : 'Familiar agregado al clan');
+        });
+
+        // Import CSV modal
+        document.getElementById('btn-open-import').addEventListener('click', () => {
+          document.getElementById('import-error').classList.add('hidden');
+          document.getElementById('modal-import').classList.remove('hidden');
+        });
+        document.getElementById('btn-close-import').addEventListener('click', () => closeModal('modal-import'));
+        document.getElementById('btn-cancel-import').addEventListener('click', () => closeModal('modal-import'));
+        document.getElementById('btn-run-import').addEventListener('click', () => importFromCsv(document.getElementById('csv-textarea').value));
+        document.getElementById('btn-download-csv-tpl').addEventListener('click', downloadCsvTemplate);
+        document.getElementById('btn-download-csv-tpl-2').addEventListener('click', downloadCsvTemplate);
+        document.getElementById('file-csv-input').addEventListener('change', (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => { document.getElementById('csv-textarea').value = String(reader.result || ''); };
+          reader.readAsText(file, 'utf-8');
+          e.target.value = '';
+        });
+
+        // Export / Load JSON
+        document.getElementById('btn-export-json').addEventListener('click', () => {
+          const slug = (state.meta.alias || 'caso').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+          downloadBlob(JSON.stringify(state, null, 2), `matriz_3x4_${slug || 'caso'}.json`, 'application/json');
+          showToast('Respaldo JSON descargado');
+        });
+        document.getElementById('btn-load-json').addEventListener('click', () => document.getElementById('file-load-json').click());
+        document.getElementById('file-load-json').addEventListener('change', (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(String(reader.result));
+              if (!parsed || !parsed.meta || !Array.isArray(parsed.clan)) throw new Error('Formato inválido');
+              if (!parsed.ficha) parsed.ficha = { prehyp: '', alt: '', questions: '', objective: '', tools: DEFAULT_TOOLS.map(t => ({ ...t })) };
+              if (!parsed.settings) parsed.settings = { tolerance: 10, onlyConsultante: false, cyclic: false };
+              state = parsed;
+              ui.selectedEntryId = null;
+              saveState();
+              renderAll();
+              showToast('Caso cargado correctamente');
+            } catch (err) {
+              showToast('No se pudo leer el archivo JSON');
+            }
+          };
+          reader.readAsText(file, 'utf-8');
+          e.target.value = '';
+        });
+
+        // More menu
+        const menuBtn = document.getElementById('btn-more-menu');
+        const menuEl = document.getElementById('more-menu');
+        menuBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          menuEl.classList.toggle('hidden');
+        });
+        document.addEventListener('click', () => menuEl.classList.add('hidden'));
+
+        document.getElementById('btn-load-demo').addEventListener('click', () => {
+          state = createDemoCase();
+          ui.selectedEntryId = null;
+          saveState();
+          renderAll();
+          switchTab('matriz');
+          showToast('Caso ficticio #01 ("M.") restaurado');
+        });
+        document.getElementById('btn-new-case').addEventListener('click', () => {
+          if (!confirm('¿Iniciar un caso en blanco? Se reemplazará el borrador actual (puedes descargarlo primero con "Respaldar").')) return;
+          state = createBlankCase();
+          ui.selectedEntryId = null;
+          saveState();
+          renderAll();
+          switchTab('caso');
+          showToast('Nuevo caso iniciado');
+        });
+
+        // Ficha actions
+        document.getElementById('btn-autogen-ficha').addEventListener('click', autogenFichaDraft);
+        document.getElementById('btn-copy-ficha').addEventListener('click', copyFichaText);
+        document.getElementById('btn-print-ficha').addEventListener('click', () => window.print());
+
+        // Privacy banner
+        document.getElementById('btn-dismiss-privacy').addEventListener('click', () => {
+          document.getElementById('privacy-note').classList.add('hidden');
+        });
+
+        // Close modals on backdrop click
+        ['modal-member', 'modal-import'].forEach(id => {
+          document.getElementById(id).addEventListener('click', (e) => {
+            if (e.target.id === id) closeModal(id);
+          });
+        });
+
+        // Dictionary controls
+        const dictSearchEl = document.getElementById('dict-search');
+        if (dictSearchEl) {
+          dictSearchEl.addEventListener('input', (e) => {
+            ui.dictSearch = e.target.value;
+            renderDictionary();
+          });
+        }
+        const dictSysEl = document.getElementById('dict-system-filter');
+        if (dictSysEl) {
+          dictSysEl.addEventListener('change', (e) => {
+            ui.dictSystem = e.target.value;
+            renderDictionary();
+          });
+        }
+        document.querySelectorAll('[data-dict-layer]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            ui.dictLayer = btn.getAttribute('data-dict-layer');
+            document.querySelectorAll('[data-dict-layer]').forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+            renderDictionary();
+          });
+        });
+      }
+
+      // ---- Standalone Theme Toggle ----
+      const THEME_KEY = 'biodescodificacion_theme_v1';
+      function applyTheme(mode) {
+        if (mode === 'light' || mode === 'dark') {
+          document.documentElement.setAttribute('data-theme', mode);
+          localStorage.setItem(THEME_KEY, mode);
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+        }
+        const isDark = mode === 'dark' || (!mode && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        const lbl = document.getElementById('theme-label');
+        if (lbl) lbl.textContent = isDark ? 'Claro' : 'Oscuro';
+      }
+      const savedTheme = localStorage.getItem(THEME_KEY);
+      applyTheme(savedTheme || '');
+      const themeBtn = document.getElementById('btn-toggle-theme');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          const cur = document.documentElement.getAttribute('data-theme');
+          const sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const currentlyDark = cur ? cur === 'dark' : sysDark;
+          applyTheme(currentlyDark ? 'light' : 'dark');
+        });
+      }
+
+      // ---- Init ----
+      initDictionaryFilters();
+      renderRegionPresets();
+      bindInputs();
+      renderAll();
+      switchTab('matriz');
+    })();
+  </script>
+</body>
+</html>
